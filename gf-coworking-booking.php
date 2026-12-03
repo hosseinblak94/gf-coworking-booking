@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GF Coworking Booking (رزرو فضای کار اشتراکی)
  * Description: افزونه مستقل رزرو فضای کار با تقویم شمسی، مدیریت موجودی، قیمت‌گذاری، تخفیف، افزودنی، پرداخت و اطلاع‌رسانی.
- * Version: 8.56.151
+ * Version: 8.56.152
  * Author: Arash
  * Requires PHP: 8.2
  * Text Domain: gfcb
@@ -10,7 +10,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'GFCB_VERSION', '8.56.151' );
+define( 'GFCB_VERSION', '8.56.152' );
 define( 'GFCB_FILE', __FILE__ );
 define( 'GFCB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GFCB_URL', plugin_dir_url( __FILE__ ) );
