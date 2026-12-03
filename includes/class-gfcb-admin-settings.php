@@ -551,6 +551,7 @@ class GFCB_Admin_Settings {
             </div>
 
             <p class="gfcb-panel-hint" style="margin-top:12px;">این تعطیلی‌ها هنگام ساخت تقویم رزرو جدید، در صورت انتخاب «با تعطیلی‌های رسمی»، روی روزهای تقویم اعمال می‌شوند.</p>
+            <p class="gfcb-panel-hint" style="margin-top:6px;">برای سال جاری، اطلاعات مستقیماً از تقویم زنده time.ir دریافت می‌شود. برای سال‌های دیگر از آرشیو pipe2time.ir استفاده می‌شود که ممکن است شامل اصلاحات جدید تقویم نباشد.</p>
         </div>
         <?php
     }
@@ -659,99 +660,197 @@ class GFCB_Admin_Settings {
             );
         }
 
-        $url = sprintf(
-            'https://hmarzban.github.io/pipe2time.ir/api/%d/events.json',
-            $year
-        );
+        [ $current_jalali_year ] = GFCB_Jalali::today_jalali();
 
-        $url = apply_filters(
-            'gfcb_time_ir_events_json_url',
-            $url,
-            $year
-        );
-
-        $response = wp_safe_remote_get(
-            $url,
-            [
-                'timeout'     => 20,
-                'redirection' => 2,
-                'headers'     => [
-                    'Accept'     => 'application/json',
-                    'User-Agent' => 'GF-Coworking-Booking/'
-                        . (
-                            defined( 'GFCB_VERSION' )
-                                ? GFCB_VERSION
-                                : 'unknown'
-                        ),
-                ],
-            ]
-        );
-
-        if ( is_wp_error( $response ) ) {
-            wp_send_json_error(
-                [
-                    'message' => 'دریافت اطلاعات تعطیلات ناموفق بود: '
-                        . sanitize_text_field(
-                            $response->get_error_message()
-                        ),
-                ],
-                502
+        if ( $year === (int) $current_jalali_year ) {
+            /*
+             * صفحه سالانه time.ir به‌صورت Server Rendered در دسترس است.
+             * این مسیر فقط سال جاری جلالی را برمی‌گرداند و ?year را نادیده می‌گیرد.
+             */
+            $url = apply_filters(
+                'gfcb_time_ir_events_html_url',
+                'https://www.time.ir/event-year',
+                $year
             );
-        }
 
-        $status_code = (int) wp_remote_retrieve_response_code(
-            $response
-        );
-
-        if ( $status_code !== 200 ) {
-            wp_send_json_error(
+            $response = wp_safe_remote_get(
+                $url,
                 [
-                    'message' => 'منبع تقویم پاسخ معتبر نداد. کد پاسخ: '
-                        . $status_code,
-                ],
-                502
+                    'timeout'     => 25,
+                    'redirection' => 3,
+                    'headers'     => [
+                        'Accept'        => 'text/html,application/xhtml+xml',
+                        'Cache-Control' => 'no-cache',
+                        'User-Agent'    => 'Mozilla/5.0 (compatible; GF-Coworking-Booking/'
+                            . (
+                                defined( 'GFCB_VERSION' )
+                                    ? GFCB_VERSION
+                                    : 'unknown'
+                            )
+                            . '; +' . home_url( '/' ) . ')',
+                    ],
+                ]
             );
-        }
 
-        $body = (string) wp_remote_retrieve_body(
-            $response
-        );
+            if ( is_wp_error( $response ) ) {
+                wp_send_json_error(
+                    [
+                        'message' => 'ارتباط مستقیم با time.ir برقرار نشد: '
+                            . sanitize_text_field(
+                                $response->get_error_message()
+                            )
+                            . '؛ اطلاعات قبلی تغییر نکردند.',
+                    ],
+                    502
+                );
+            }
 
-        if ( trim( $body ) === '' ) {
-            wp_send_json_error(
+            $status_code = (int) wp_remote_retrieve_response_code(
+                $response
+            );
+
+            if ( $status_code !== 200 ) {
+                wp_send_json_error(
+                    [
+                        'message' => 'time.ir صفحه تقویم سال جاری را با پاسخ معتبر برنگرداند. کد پاسخ: '
+                            . $status_code
+                            . '؛ اطلاعات قبلی تغییر نکردند.',
+                    ],
+                    502
+                );
+            }
+
+            $body = (string) wp_remote_retrieve_body(
+                $response
+            );
+
+            if (
+                trim( $body ) === ''
+                || strlen( $body ) > 5 * MB_IN_BYTES
+            ) {
+                wp_send_json_error(
+                    [
+                        'message' => 'پاسخ صفحه تقویم time.ir خالی یا بیش از اندازه بزرگ است؛ اطلاعات قبلی تغییر نکردند.',
+                    ],
+                    502
+                );
+            }
+
+            $holidays = self::parse_time_ir_event_year_html(
+                $body,
+                $year
+            );
+
+            $source = 'time.ir-live';
+        } else {
+            /*
+             * آینه pipe2time.ir یک snapshot آرشیوی است، نه فید زنده.
+             * برای سال‌هایی غیر از سال جاری، مسیر قدیمی حفظ می‌شود.
+             */
+            $url = sprintf(
+                'https://hmarzban.github.io/pipe2time.ir/api/%d/events.json',
+                $year
+            );
+
+            $url = apply_filters(
+                'gfcb_time_ir_events_json_url',
+                $url,
+                $year
+            );
+
+            $response = wp_safe_remote_get(
+                $url,
                 [
-                    'message' => 'پاسخ منبع تقویم خالی بود.',
-                ],
-                502
+                    'timeout'     => 20,
+                    'redirection' => 2,
+                    'headers'     => [
+                        'Accept'     => 'application/json',
+                        'User-Agent' => 'GF-Coworking-Booking/'
+                            . (
+                                defined( 'GFCB_VERSION' )
+                                    ? GFCB_VERSION
+                                    : 'unknown'
+                            ),
+                    ],
+                ]
             );
-        }
 
-        $decoded = json_decode(
-            $body,
-            true
-        );
+            if ( is_wp_error( $response ) ) {
+                wp_send_json_error(
+                    [
+                        'message' => 'دریافت آرشیو تعطیلات ناموفق بود: '
+                            . sanitize_text_field(
+                                $response->get_error_message()
+                            ),
+                    ],
+                    502
+                );
+            }
 
-        if (
-            json_last_error() !== JSON_ERROR_NONE
-            || ! is_array( $decoded )
-        ) {
-            wp_send_json_error(
-                [
-                    'message' => 'ساختار پاسخ منبع تقویم معتبر نیست.',
-                ],
-                502
+            $status_code = (int) wp_remote_retrieve_response_code(
+                $response
             );
-        }
 
-        $holidays = self::parse_time_ir_events_json(
-            $decoded,
-            $year
-        );
+            if ( $status_code !== 200 ) {
+                wp_send_json_error(
+                    [
+                        'message' => 'آرشیو تقویم پاسخ معتبر نداد. کد پاسخ: '
+                            . $status_code,
+                    ],
+                    502
+                );
+            }
+
+            $body = (string) wp_remote_retrieve_body(
+                $response
+            );
+
+            if (
+                trim( $body ) === ''
+                || strlen( $body ) > 5 * MB_IN_BYTES
+            ) {
+                wp_send_json_error(
+                    [
+                        'message' => 'پاسخ آرشیو تقویم خالی یا بیش از اندازه بزرگ بود.',
+                    ],
+                    502
+                );
+            }
+
+            $decoded = json_decode(
+                $body,
+                true
+            );
+
+            if (
+                json_last_error() !== JSON_ERROR_NONE
+                || ! is_array( $decoded )
+            ) {
+                wp_send_json_error(
+                    [
+                        'message' => 'ساختار پاسخ آرشیو تقویم معتبر نیست.',
+                    ],
+                    502
+                );
+            }
+
+            $holidays = self::parse_time_ir_events_json(
+                $decoded,
+                $year
+            );
+
+            $source = 'pipe2time-snapshot';
+        }
 
         if ( empty( $holidays ) ) {
             wp_send_json_error(
                 [
-                    'message' => 'هیچ تعطیلی رسمی معتبری برای سال انتخاب‌شده پیدا نشد. داده‌های قبلی تغییر نکردند.',
+                    'message' => (
+                        $source === 'time.ir-live'
+                            ? 'هیچ تعطیلی رسمی معتبری از صفحه زنده time.ir استخراج نشد. ممکن است ساختار صفحه تغییر کرده باشد.'
+                            : 'هیچ تعطیلی رسمی معتبری در آرشیو سال انتخاب‌شده پیدا نشد.'
+                    )
+                    . ' داده‌های قبلی تغییر نکردند.',
                 ],
                 404
             );
@@ -761,9 +860,181 @@ class GFCB_Admin_Settings {
             [
                 'holidays' => $holidays,
                 'count'    => count( $holidays ),
-                'source'   => 'time.ir',
+                'source'   => $source,
             ]
         );
+    }
+
+    /**
+     * استخراج تعطیلات رسمی از HTML زنده تقویم سالانه time.ir.
+     *
+     * نام کلاس‌ها در time.ir دارای hash هستند؛ بنابراین فقط بخش‌های
+     * معنایی EventListItem، __root__date، __root__event و __holiday بررسی می‌شوند.
+     */
+    private static function parse_time_ir_event_year_html(
+        string $html,
+        int $year
+    ): array {
+        if (
+            preg_match_all(
+                '#<div class="EventListItem[^"]*__root[^"]*">(.*?)</div>#s',
+                $html,
+                $matches
+            ) === false
+        ) {
+            return [];
+        }
+
+        $month_names = [
+            'فروردین' => 1,
+            'اردیبهشت' => 2,
+            'خرداد' => 3,
+            'تیر' => 4,
+            'مرداد' => 5,
+            'امرداد' => 5,
+            'شهریور' => 6,
+            'مهر' => 7,
+            'آبان' => 8,
+            'آذر' => 9,
+            'دی' => 10,
+            'بهمن' => 11,
+            'اسفند' => 12,
+        ];
+
+        $holidays = [];
+
+        foreach ( $matches[1] as $row ) {
+            if ( ! str_contains( $row, '__holiday' ) ) {
+                continue;
+            }
+
+            if (
+                preg_match(
+                    '#__root__date[^"]*"[^>]*>(.*?)</span>#s',
+                    $row,
+                    $date_match
+                ) !== 1
+                || preg_match(
+                    '#__root__event[^"]*"[^>]*>(.*?)</span>#s',
+                    $row,
+                    $event_match
+                ) !== 1
+            ) {
+                continue;
+            }
+
+            $date_text = html_entity_decode(
+                wp_strip_all_tags( $date_match[1] ),
+                ENT_QUOTES | ENT_HTML5,
+                'UTF-8'
+            );
+
+            $date_text = GFCB_Admin::fa_to_en_digits(
+                $date_text
+            );
+
+            $date_text = trim(
+                preg_replace(
+                    '/[\x{00A0}\x{200B}-\x{200F}\s]+/u',
+                    ' ',
+                    $date_text
+                )
+            );
+
+            if (
+                ! preg_match(
+                    '/^(\d{1,2})\s+(.+)$/u',
+                    $date_text,
+                    $date_parts
+                )
+            ) {
+                continue;
+            }
+
+            $day = absint( $date_parts[1] );
+
+            $month_name = preg_replace(
+                '/[\x{064B}-\x{0652}\x{0670}]/u',
+                '',
+                trim( $date_parts[2] )
+            );
+
+            $month_name = str_replace(
+                [ 'ي', 'ك', '‌', '​' ],
+                [ 'ی', 'ک', '', '' ],
+                is_string( $month_name ) ? $month_name : ''
+            );
+
+            $month_name = preg_replace(
+                '/\s+/u',
+                '',
+                $month_name
+            );
+
+            $month = $month_names[ $month_name ] ?? 0;
+
+            if (
+                $month < 1
+                || $month > 12
+                || $day < 1
+                || $day > GFCB_Jalali::days_in_month( $year, $month )
+            ) {
+                continue;
+            }
+
+            $title = html_entity_decode(
+                wp_strip_all_tags( $event_match[1] ),
+                ENT_QUOTES | ENT_HTML5,
+                'UTF-8'
+            );
+
+            $title = trim(
+                preg_replace(
+                    '/[\x{00A0}\x{200B}-\x{200F}\s]+/u',
+                    ' ',
+                    $title
+                )
+            );
+
+            $title = sanitize_text_field(
+                is_string( $title ) ? $title : ''
+            );
+
+            if ( $title === '' ) {
+                continue;
+            }
+
+            $date = sprintf(
+                '%04d/%02d/%02d',
+                $year,
+                $month,
+                $day
+            );
+
+            if ( isset( $holidays[ $date ] ) ) {
+                $existing_title = (string) $holidays[ $date ]['title'];
+
+                if (
+                    $existing_title !== $title
+                    && ! str_contains( $existing_title, $title )
+                ) {
+                    $holidays[ $date ]['title'] = $existing_title
+                        . '، '
+                        . $title;
+                }
+
+                continue;
+            }
+
+            $holidays[ $date ] = [
+                'date'  => $date,
+                'title' => $title,
+            ];
+        }
+
+        ksort( $holidays );
+
+        return array_values( $holidays );
     }
     /**
      * استخراج تعطیلات رسمی از صفحه‌ی سالانه time.ir.
