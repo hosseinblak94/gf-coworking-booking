@@ -3100,7 +3100,7 @@
                                     + syncData.sync_failed.toLocaleString('fa-IR')
                                     + ' تقویم ناموفق بود.';
                             }
-                            alert((res.data.count || 0).toLocaleString('fa-IR') + ' تعطیلی ' + sourceMessage + ' دریافت و جایگزین شد.\\n' + syncMessage);
+                            alert((res.data.count || 0).toLocaleString('fa-IR') + ' تعطیلی ' + sourceMessage + ' دریافت و جایگزین شد.\n' + syncMessage);
                         });
                     } else {
                         $btn.prop('disabled', false).text('دریافت خودکار تعطیلات از time.ir');
