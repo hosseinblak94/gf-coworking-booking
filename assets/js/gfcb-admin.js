@@ -3085,7 +3085,22 @@
                             var sourceMessage = res.data.source === 'time.ir-live'
                                 ? 'مستقیماً از تقویم زنده time.ir'
                                 : 'از آرشیو pipe2time.ir (ممکن است به‌روز نباشد)';
-                            alert((res.data.count || 0).toLocaleString('fa-IR') + ' تعطیلی ' + sourceMessage + ' دریافت و جایگزین شد.');
+                            var syncData = (r && r.data) ? r.data : {};
+                            var syncMessage = (syncData.synced_calendars || 0).toLocaleString('fa-IR')
+                                + ' تقویم و '
+                                + (syncData.synced_days || 0).toLocaleString('fa-IR')
+                                + ' روز همگام‌سازی شد.';
+                            if (syncData.legacy_adopted) {
+                                syncMessage += '؛ '
+                                    + syncData.legacy_adopted.toLocaleString('fa-IR')
+                                    + ' تقویم قدیمی شناسایی شد.';
+                            }
+                            if (syncData.sync_failed) {
+                                syncMessage += '؛ همگام‌سازی '
+                                    + syncData.sync_failed.toLocaleString('fa-IR')
+                                    + ' تقویم ناموفق بود.';
+                            }
+                            alert((res.data.count || 0).toLocaleString('fa-IR') + ' تعطیلی ' + sourceMessage + ' دریافت و جایگزین شد.\\n' + syncMessage);
                         });
                     } else {
                         $btn.prop('disabled', false).text('دریافت خودکار تعطیلات از time.ir');
