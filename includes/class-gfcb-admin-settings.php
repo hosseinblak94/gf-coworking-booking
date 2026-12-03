@@ -622,12 +622,38 @@ class GFCB_Admin_Settings {
             }
         }
 
-        $all = get_option( GFCB_Admin::official_holidays_option_key(), [] );
-        if ( ! is_array( $all ) ) { $all = []; }
-        $all[ $year ] = $items;
-        update_option( GFCB_Admin::official_holidays_option_key(), $all, false );
+        $previous_all = get_option(
+            GFCB_Admin::official_holidays_option_key(),
+            []
+        );
 
-        wp_send_json_success( [ 'count' => count( $items ) ] );
+        if ( ! is_array( $previous_all ) ) {
+            $previous_all = [];
+        }
+
+        $all = $previous_all;
+        $all[ $year ] = $items;
+
+        update_option(
+            GFCB_Admin::official_holidays_option_key(),
+            $all,
+            false
+        );
+
+        $sync = GFCB_Admin::sync_official_holidays_to_calendars(
+            $previous_all,
+            $all
+        );
+
+        wp_send_json_success(
+            [
+                'count'              => count( $items ),
+                'synced_calendars'   => (int) $sync['calendars_updated'],
+                'synced_days'        => (int) $sync['days_updated'],
+                'legacy_adopted'     => (int) $sync['legacy_adopted'],
+                'sync_failed'        => count( $sync['failed_calendars'] ),
+            ]
+        );
     }
     public static function ajax_fetch_official(): void {
         check_ajax_referer(
