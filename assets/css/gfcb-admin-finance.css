@@ -1,0 +1,1281 @@
+/* Financial screens only; this file owns their layout and form rules. */
+
+body.gfcb-finance-screen .gfcb-admin-wrap {
+    max-width: 1480px;
+    margin-inline: 0 20px;
+    color: var(--gfcb-text, #1e293b);
+    line-height: 1.8;
+}
+
+body.gfcb-finance-screen .gfcb-admin-wrap .nav-tab-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+    padding: 8px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 14px;
+    background: var(--gfcb-card, #fff);
+}
+
+body.gfcb-finance-screen .gfcb-admin-wrap .nav-tab {
+    float: none;
+    margin: 0;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 13px;
+}
+
+body.gfcb-finance-screen .gfcb-admin-wrap .nav-tab-active {
+    background: var(--gfcb-accent, #4f46e5);
+    color: #fff;
+}
+
+body.gfcb-finance-screen .gfcb-panel-card {
+    min-width: 0;
+    margin-bottom: 18px;
+    padding: 22px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 16px;
+    background: var(--gfcb-card, #fff);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .04);
+}
+
+body.gfcb-finance-screen .gfcb-panel-card h2 {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+body.gfcb-finance-screen .gfcb-panel-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+body.gfcb-finance-screen .gfcb-dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+
+body.gfcb-finance-screen .gfcb-dash-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 14px;
+    background: var(--gfcb-card, #fff);
+}
+
+body.gfcb-finance-screen .gfcb-dash-card strong {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+body.gfcb-finance-screen .gfcb-dash-card span,
+body.gfcb-finance-screen .gfcb-dash-card small {
+    color: var(--gfcb-text-soft, #64748b);
+}
+
+body.gfcb-finance-screen .gfcb-admin-two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+body.gfcb-finance-screen .gfcb-res-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    overflow: visible;
+}
+
+body.gfcb-finance-screen .gfcb-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 12px;
+}
+
+body.gfcb-finance-screen .gfcb-table,
+body.gfcb-finance-screen .widefat {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+body.gfcb-finance-screen .gfcb-table th,
+body.gfcb-finance-screen .gfcb-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--gfcb-line, #e2e8f0);
+    text-align: right;
+    vertical-align: middle;
+}
+
+body.gfcb-finance-screen .gfcb-table th {
+    background: var(--gfcb-surface, #f8fafc);
+    color: var(--gfcb-text-soft, #64748b);
+}
+
+body.gfcb-finance-screen .gfcb-panel-form-table {
+    width: 100%;
+    margin: 0;
+    table-layout: auto;
+}
+
+body.gfcb-finance-screen .gfcb-panel-form-table th {
+    width: 180px;
+    padding: 14px 0;
+    vertical-align: top;
+}
+
+body.gfcb-finance-screen .gfcb-panel-form-table td {
+    padding: 12px 0;
+}
+
+body.gfcb-finance-screen .gfcb-admin-wrap input[type="text"],
+body.gfcb-finance-screen .gfcb-admin-wrap input[type="email"],
+body.gfcb-finance-screen .gfcb-admin-wrap input[type="number"],
+body.gfcb-finance-screen .gfcb-admin-wrap input[type="search"],
+body.gfcb-finance-screen .gfcb-admin-wrap select,
+body.gfcb-finance-screen .gfcb-admin-wrap textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 40px;
+    border: 1px solid var(--gfcb-line, #cbd5e1);
+    border-radius: 9px;
+    font: inherit;
+}
+
+body.gfcb-finance-screen .gfcb-panel-form-table input[type="text"],
+body.gfcb-finance-screen .gfcb-panel-form-table input[type="email"],
+body.gfcb-finance-screen .gfcb-panel-form-table textarea {
+    width: 100%;
+}
+
+body.gfcb-finance-screen .gfcb-panel-form-table textarea {
+    min-height: 92px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+body.gfcb-finance-screen .gfcb-admin-wrap .button {
+    min-height: 36px;
+    padding: 3px 13px;
+    border-radius: 9px;
+}
+
+body.gfcb-finance-screen .gfcb-admin-wrap .description {
+    color: var(--gfcb-text-soft, #64748b);
+    line-height: 1.9;
+}
+
+@media (max-width: 1000px) {
+    body.gfcb-finance-screen .gfcb-admin-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 782px) {
+    body.gfcb-finance-screen .gfcb-admin-wrap {
+        margin-inline: 0 10px;
+    }
+
+    body.gfcb-finance-screen .gfcb-panel-card {
+        padding: 16px;
+    }
+
+    body.gfcb-finance-screen .gfcb-panel-form-table,
+    body.gfcb-finance-screen .gfcb-panel-form-table tbody,
+    body.gfcb-finance-screen .gfcb-panel-form-table tr,
+    body.gfcb-finance-screen .gfcb-panel-form-table th,
+    body.gfcb-finance-screen .gfcb-panel-form-table td {
+        display: block;
+        width: 100%;
+    }
+
+    body.gfcb-finance-screen .gfcb-panel-form-table th {
+        padding: 12px 0 2px;
+    }
+
+    body.gfcb-finance-screen .gfcb-panel-form-table td {
+        padding: 4px 0 14px;
+    }
+}
+
+/* Coupon workspace: editor on the right, coupon list on the left. */
+body.gfcb-finance-screen .gfcb-coupons-panel {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.7fr) minmax(0, 1.9fr);
+    grid-template-areas:
+        "head head"
+        "editor list";
+    align-items: start;
+    gap: 20px;
+    width: 100%;
+    max-width: none;
+}
+
+body.gfcb-finance-screen .gfcb-coupons-panel > .gfcb-panel-head {
+    grid-area: head;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-editor-card {
+    grid-area: editor;
+    margin-bottom: 0;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-list-card {
+    grid-area: list;
+    margin-bottom: 0;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-fields,
+body.gfcb-finance-screen .gfcb-coupon-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-fields > .gfcb-field {
+    min-width: 0;
+    margin: 0;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-full {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-form .description {
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-options,
+body.gfcb-finance-screen .gfcb-coupon-actions {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--gfcb-line, #e2e8f0);
+}
+
+body.gfcb-finance-screen .gfcb-coupon-actions .gfcb-cp-save,
+body.gfcb-finance-screen .gfcb-coupon-actions .gfcb-btn-new,
+body.gfcb-finance-screen .gfcb-coupon-actions .gfcb-cp-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--gfcb-line, #dbe3ee);
+    border-radius: 10px;
+    background: var(--gfcb-card, #fff);
+    color: var(--gfcb-text, #172033);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+    white-space: nowrap;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-actions .gfcb-cp-save {
+    border-color: transparent;
+    background: var(--gfcb-accent, #6366f1);
+    color: #fff;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-actions .gfcb-cp-save:hover {
+    background: var(--gfcb-accent-hover, #4f46e5);
+}
+
+body.gfcb-finance-screen .gfcb-coupon-actions .gfcb-cp-delete {
+    border-color: #fecaca;
+    color: var(--gfcb-danger, #ef4444);
+}
+
+body.gfcb-finance-screen .gfcb-coupon-actions .gfcb-cp-delete:hover {
+    background: #fef2f2;
+}
+
+
+
+body.gfcb-finance-screen .gfcb-coupons-panel .gfcb-coupons-table th,
+body.gfcb-finance-screen .gfcb-coupons-panel .gfcb-coupons-table td {
+    padding: 11px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+body.gfcb-finance-screen .gfcb-coupons-table td > * {
+    max-width: 100%;
+    min-width: 0;
+}
+
+body.gfcb-finance-screen .gfcb-coupons-table b[dir="ltr"] {
+    display: inline-block;
+    unicode-bidi: isolate;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-status {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-status.is-active {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-status.is-inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+body.gfcb-finance-screen .gfcb-coupon-edit {
+    font-weight: 700;
+}
+
+body.gfcb-finance-screen .gfcb-coupons-panel .gfcb-coupons-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+@media (max-width: 1100px) {
+    body.gfcb-finance-screen .gfcb-coupons-panel .gfcb-coupons-table,
+    body.gfcb-finance-screen .gfcb-coupons-panel .gfcb-coupons-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    body.gfcb-finance-screen .gfcb-coupons-table thead {
+        display: none;
+    }
+
+    body.gfcb-finance-screen .gfcb-coupons-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--gfcb-line, #e2e8f0);
+    }
+
+    body.gfcb-finance-screen .gfcb-coupons-panel .gfcb-coupons-table tbody td {
+        display: block;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    body.gfcb-finance-screen .gfcb-coupons-table td::before {
+        display: block;
+        content: attr(data-label);
+        margin-bottom: 3px;
+        color: var(--gfcb-text-soft, #64748b);
+        font-size: 11px;
+        font-weight: 700;
+    }
+}
+
+@media (max-width: 700px) {
+    body.gfcb-finance-screen .gfcb-coupons-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "head"
+            "editor"
+            "list";
+    }
+
+    body.gfcb-finance-screen .gfcb-coupons-table tbody tr {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Credit workspace and benefit-notification components. */
+
+.gfcb-benefits-page [hidden] {
+    display: none;
+}
+
+.gfcb-benefits-page .gfcb-notice-builder [hidden] {
+    display: none !important;
+}
+.gfcb-credit-create,
+.gfcb-notice-builder,
+.gfcb-notice-builder + .gfcb-notice-builder {
+    margin: 20px 0;
+    border: 1px solid var(--gfcb-line, #dbe3ef);
+    border-radius: 18px;
+    background: var(--gfcb-card, #fff);
+    overflow: hidden;
+}
+
+.gfcb-credit-create > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    background: var(--gfcb-surface, #f8fafc);
+}
+
+.gfcb-credit-create > summary::-webkit-details-marker {
+    display: none;
+}
+
+.gfcb-credit-create > summary strong,
+.gfcb-credit-create > summary small {
+    display: block;
+}
+
+.gfcb-credit-create > summary strong {
+    font-size: 16px;
+}
+
+.gfcb-credit-create > summary small {
+    margin-top: 4px;
+    color: var(--gfcb-text-soft, #64748b);
+}
+
+.gfcb-credit-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.gfcb-credit-form-users,
+.gfcb-credit-form-config {
+    min-width: 0;
+    padding: 24px;
+}
+
+.gfcb-credit-form-users {
+    border-inline-end: 1px solid var(--gfcb-line, #e2e8f0);
+}
+
+.gfcb-credit-form-grid h3 {
+    margin: 0 0 20px;
+    font-size: 15px;
+}
+
+.gfcb-benefits-page .gfcb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.gfcb-benefits-page .gfcb-field > span {
+    font-weight: 600;
+}
+
+.gfcb-benefits-page .gfcb-field input,
+.gfcb-benefits-page .gfcb-field select,
+.gfcb-benefits-page .gfcb-field textarea,
+.gfcb-credit-create .gfcb-user-picker-search {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.gfcb-benefits-page .gfcb-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.gfcb-credit-calendar-list {
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 12px;
+}
+
+.gfcb-credit-calendar-option {
+    padding: 6px 0;
+}
+
+.gfcb-credit-create-actions,
+.gfcb-notice-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--gfcb-line, #e2e8f0);
+}
+
+.gfcb-credit-create-actions > span,
+.gfcb-notice-actions > span {
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 12px;
+}
+
+.gfcb-credit-form-users .gfcb-user-picker-results {
+    max-height: 340px;
+    overflow: auto;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.gfcb-credit-form-users .gfcb-user-picker-results li {
+    margin: 0;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gfcb-line, #eef2f7);
+}
+
+.gfcb-credit-form-users .gfcb-user-picker-results label {
+    display: block;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.gfcb-credit-form-users .gfcb-user-picker-selected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gfcb-credit-form-users .gfcb-user-picker-selected li {
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: var(--gfcb-surface, #f1f5f9);
+    overflow-wrap: anywhere;
+}
+
+.gfcb-benefit-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.gfcb-benefit-stats .gfcb-res-status-tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px;
+    text-decoration: none;
+    color: var(--gfcb-text, #334155);
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.gfcb-benefit-stats .gfcb-tab-count {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.gfcb-benefit-stats .is-active {
+    border-color: var(--gfcb-accent, #4f46e5);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, .09);
+}
+
+.gfcb-notice-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    padding: 20px;
+}
+
+.gfcb-notice-heading h2 {
+    margin: 4px 0 8px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.gfcb-notice-heading p {
+    margin: 0;
+    color: var(--gfcb-text-soft, #64748b);
+}
+
+.gfcb-benefits-page .gfcb-eyebrow {
+    font-size: 11px;
+    color: var(--gfcb-text-soft, #64748b);
+}
+
+.gfcb-notice-dirty {
+    color: #9a6700;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.gfcb-notice-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 20px 20px;
+    padding: 8px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 14px;
+    background: var(--gfcb-surface, #f8fafc);
+}
+
+
+.gfcb-notice-tabs > button {
+    display: flex;
+    flex: 1 1 180px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    min-height: 64px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gfcb-text, #334155);
+    font: inherit;
+    text-align: right;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+
+.gfcb-notice-tabs strong {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.gfcb-notice-tabs [data-notice-state] {
+    flex: 0 0 auto;
+    max-width: 46%;
+    padding: 4px 8px;
+    border-radius: 8px;
+    color: var(--gfcb-text-soft, #64748b);
+    background: var(--gfcb-card, #fff);
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: normal;
+}
+
+.gfcb-notice-tabs > button:hover {
+    background: var(--gfcb-card, #fff);
+}
+
+.gfcb-notice-tabs > button[aria-selected="true"] {
+    color: var(--gfcb-accent, #4f46e5);
+    border-color: var(--gfcb-accent, #4f46e5);
+    background: var(--gfcb-card, #fff);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+}
+
+.gfcb-notice-tabs > button:focus-visible {
+    outline: 2px solid var(--gfcb-accent, #4f46e5);
+    outline-offset: 2px;
+}
+
+.gfcb-notice-tabs > button.is-enabled [data-notice-state] {
+    color: #166534;
+    background: #ecfdf5;
+}
+
+.gfcb-notice-panel {
+    padding: 0 24px 24px;
+}
+
+.gfcb-notice-panel > h3 {
+    margin: 0 0 16px;
+}
+
+.gfcb-notice-channels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.gfcb-notice-channel {
+    min-width: 0;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 12px;
+    background: var(--gfcb-card, #fff);
+    overflow: hidden;
+}
+
+.gfcb-notice-channel > header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    background: var(--gfcb-surface, #f8fafc);
+}
+
+.gfcb-notice-channel h4 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.gfcb-notice-channel.is-enabled {
+    border-color: #b5d9c0;
+}
+
+.gfcb-notice-switch {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.gfcb-notice-switch input {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+    accent-color: var(--gfcb-accent, #4f46e5);
+}
+
+.gfcb-notice-fields {
+    display: grid;
+    gap: 16px;
+    padding: 18px;
+}
+
+.gfcb-notice-fields .gfcb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+}
+
+body.gfcb-finance-screen .gfcb-notice-builder:not(.gfcb-cal-notify-form) .gfcb-notice-fields textarea {
+    width: 100%;
+    min-height: 150px;
+    line-height: 1.9;
+    resize: vertical;
+}
+
+body.gfcb-finance-screen .gfcb-notice-builder:not(.gfcb-cal-notify-form) .gfcb-notice-fields textarea[name$="_vars"] {
+    min-height: 85px;
+}
+
+body.gfcb-finance-screen .gfcb-notice-builder:not(.gfcb-cal-notify-form) .gfcb-notice-fields textarea[name$="_vars"],
+body.gfcb-finance-screen .gfcb-notice-builder:not(.gfcb-cal-notify-form) .gfcb-notice-fields input[name$="_pattern"] {
+    direction: ltr;
+    text-align: left;
+    font-family: monospace;
+}
+
+.gfcb-notice-help {
+    margin: 0 24px 24px;
+    padding: 14px;
+    background: var(--gfcb-surface, #f8fafc);
+    border-radius: 10px;
+}
+
+.gfcb-notice-help summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.gfcb-notice-help code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+@media (max-width: 1050px) {
+    .gfcb-credit-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gfcb-credit-form-users {
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--gfcb-line, #e2e8f0);
+    }
+}
+
+@media (max-width: 600px) {
+    .gfcb-benefit-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gfcb-benefits-page .gfcb-field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .gfcb-credit-form-users,
+    .gfcb-credit-form-config,
+    .gfcb-notice-heading,
+    .gfcb-notice-panel,
+    .gfcb-notice-actions {
+        padding: 16px;
+    }
+
+    .gfcb-notice-tabs {
+        margin: 0 16px 16px;
+        padding: 6px;
+    }
+
+    .gfcb-notice-tabs > button {
+        flex-basis: 100%;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .gfcb-notice-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Financial request list and calendar refund-policy editor. */
+
+.gfcb-withdrawal-stats {
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+}
+
+.gfcb-withdrawal-stats .gfcb-res-status-tab {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 92px;
+    padding: 15px;
+}
+
+.gfcb-withdrawal-stats .gfcb-tab-count {
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.gfcb-withdrawal-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.gfcb-withdrawal-heading h2,
+.gfcb-withdrawal-heading p {
+    margin: 0;
+}
+
+.gfcb-withdrawal-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.gfcb-withdrawal-badge.is-warning {
+    color: #9a6700;
+    background: #fff8db;
+}
+
+.gfcb-withdrawal-badge.is-info {
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.gfcb-withdrawal-badge.is-success {
+    color: #047857;
+    background: #ecfdf5;
+}
+
+.gfcb-withdrawal-badge.is-danger {
+    color: #b42318;
+    background: #fff1f0;
+}
+
+.gfcb-withdrawal-badge.is-neutral {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.gfcb-withdrawal-list small {
+    display: block;
+    margin-top: 4px;
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 11px;
+}
+
+.gfcb-withdrawal-list .gfcb-withdrawal-error,
+.gfcb-withdrawal-error {
+    color: #b42318;
+}
+
+.gfcb-withdrawal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+    align-items: start;
+    gap: 18px;
+}
+
+.gfcb-withdrawal-layout > * {
+    min-width: 0;
+}
+
+.gfcb-withdrawal-amounts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.gfcb-withdrawal-amounts > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px;
+    border-radius: 10px;
+    background: var(--gfcb-surface, #f8fafc);
+    overflow-wrap: anywhere;
+}
+
+.gfcb-withdrawal-amounts span,
+.gfcb-withdrawal-fields dt {
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 12px;
+}
+
+.gfcb-withdrawal-amounts strong {
+    font-size: 16px;
+}
+
+.gfcb-withdrawal-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 0;
+}
+
+.gfcb-withdrawal-fields > div {
+    min-width: 0;
+}
+
+.gfcb-withdrawal-fields dd {
+    margin: 5px 0 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.gfcb-withdrawal-fields dd[dir="ltr"] {
+    text-align: left;
+}
+
+.gfcb-withdrawal-note {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.gfcb-withdrawal-choices {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.gfcb-withdrawal-choices label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.gfcb-withdrawal-choices input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.gfcb-withdrawal-choices span {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 11px;
+}
+
+.gfcb-withdrawal-choices small {
+    color: var(--gfcb-text-soft, #64748b);
+    line-height: 1.8;
+}
+
+.gfcb-withdrawal-choices input:checked + span {
+    border-color: var(--gfcb-accent, #4f46e5);
+    background: var(--gfcb-accent-soft, #eef2ff);
+}
+
+.gfcb-withdrawal-choices input:focus-visible + span {
+    outline: 2px solid var(--gfcb-accent, #4f46e5);
+    outline-offset: 2px;
+}
+
+.gfcb-withdrawal-input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+body.gfcb-finance-screen .gfcb-withdrawal-input input,
+body.gfcb-finance-screen .gfcb-withdrawal-input textarea {
+    width: 100%;
+    padding: 10px 12px;
+}
+
+body.gfcb-finance-screen .gfcb-withdrawal-input textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.gfcb-withdrawal-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+@media (max-width: 1000px) {
+    .gfcb-withdrawal-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .gfcb-withdrawal-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gfcb-withdrawal-fields,
+    .gfcb-withdrawal-amounts {
+        grid-template-columns: 1fr;
+    }
+
+    body.gfcb-finance-screen .gfcb-withdrawal-list,
+    body.gfcb-finance-screen .gfcb-withdrawal-list tbody,
+    body.gfcb-finance-screen .gfcb-withdrawal-list tr {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .gfcb-withdrawal-list thead {
+        display: none;
+    }
+
+    body.gfcb-finance-screen .gfcb-withdrawal-list tr {
+        padding: 10px;
+    }
+
+    body.gfcb-finance-screen .gfcb-withdrawal-list.gfcb-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        width: auto;
+        min-width: 0;
+        padding: 8px 4px;
+        border: 0;
+        direction: rtl;
+        text-align: right;
+    }
+
+    .gfcb-withdrawal-list td::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        font-size: 12px;
+        color: var(--gfcb-text-soft, #64748b);
+    }
+
+    .gfcb-withdrawal-list td > div {
+        min-width: 0;
+        text-align: end;
+        overflow-wrap: anywhere;
+    }
+}
+
+.gfcb-withdrawal-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.gfcb-withdrawal-pagination .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0 8px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 8px;
+    text-decoration: none;
+    background: #fff;
+}
+
+.gfcb-withdrawal-pagination .current {
+    background: var(--gfcb-accent, #4f46e5);
+    color: #fff;
+}
+
+.gfcb-refund-calendars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.gfcb-refund-calendar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 18px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 12px;
+    color: var(--gfcb-text, #1e293b);
+    background: var(--gfcb-card, #fff);
+    text-decoration: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.gfcb-refund-calendar .gfcb-refund-calendar-open {
+    justify-self: end;
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: var(--gfcb-accent, #4f46e5);
+    background: var(--gfcb-accent-soft, #eef2ff);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gfcb-refund-calendar:hover,
+.gfcb-refund-calendar.is-active {
+    border-color: var(--gfcb-accent, #4f46e5);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, .09);
+}
+
+.gfcb-refund-calendar:focus-visible {
+    outline: 2px solid var(--gfcb-accent, #4f46e5);
+    outline-offset: 3px;
+}
+
+.gfcb-refund-calendar strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.gfcb-refund-calendar span,
+.gfcb-refund-calendar small {
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.gfcb-refund-display-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.gfcb-refund-display-option input {
+    flex: 0 0 auto;
+}
+
+.gfcb-refund-rules {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.gfcb-refund-rule {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--gfcb-line, #e2e8f0);
+    border-radius: 12px;
+    background: var(--gfcb-card, #fff);
+}
+
+.gfcb-refund-editor .gfcb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.gfcb-refund-editor .gfcb-field input {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.gfcb-refund-rule > .button {
+    align-self: end;
+    white-space: nowrap;
+}
+
+.gfcb-refund-enabled {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 18px 0;
+}
+
+.gfcb-refund-warning {
+    padding: 14px;
+    border: 1px solid #e9d7a5;
+    border-radius: 10px;
+    color: #775400;
+    background: #fffaf0;
+    line-height: 1.9;
+}
+
+.gfcb-refund-warning[hidden] {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .gfcb-refund-calendar,
+    .gfcb-refund-rule {
+        grid-template-columns: 1fr;
+    }
+
+    .gfcb-refund-calendar .gfcb-refund-calendar-open,
+    .gfcb-refund-rule > .button {
+        justify-self: start;
+    }
+}

@@ -1,0 +1,1249 @@
+.gfcb-overview-page .gfcb-panel {
+    max-width: 1600px;
+}
+
+.gfcb-occupancy {
+    position: relative;
+    margin-bottom: 20px;
+    padding: 18px;
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 16px;
+    background: var(--gfcb-card, #fff);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, .06);
+}
+
+.gfcb-occupancy *,
+.gfcb-occupancy *::before,
+.gfcb-occupancy *::after {
+    box-sizing: border-box;
+}
+
+.gfcb-occupancy-head,
+.gfcb-occupancy-period,
+.gfcb-occupancy-calendar-head,
+.gfcb-occupancy-calendar-name,
+.gfcb-occupancy-calendar-stats {
+    display: flex;
+    align-items: center;
+}
+
+.gfcb-occupancy-head {
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.gfcb-occupancy-head h3 {
+    margin: 0;
+    color: var(--gfcb-text, #1e293b);
+    font-size: 17px;
+}
+
+.gfcb-occupancy-head p {
+    margin: 4px 0 0;
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 12px;
+}
+
+.gfcb-occupancy-head-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.gfcb-occupancy-updated {
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-updated b {
+    color: var(--gfcb-text, #334155);
+    font-weight: 900;
+}
+
+.gfcb-occupancy-refresh {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.gfcb-occupancy-refresh .dashicons {
+    width: 15px;
+    height: 15px;
+    font-size: 15px;
+}
+
+.gfcb-occupancy-refresh.is-refreshing .dashicons {
+    animation: gfcb-occupancy-spin .7s linear infinite;
+}
+
+@keyframes gfcb-occupancy-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.gfcb-occupancy-month {
+    margin-bottom: 14px;
+    padding: 12px;
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 13px;
+    background: var(--gfcb-bg, #f8fafc);
+}
+
+.gfcb-occupancy-month-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.gfcb-occupancy-month-head strong,
+.gfcb-occupancy-month-head span {
+    display: block;
+}
+
+.gfcb-occupancy-month-head strong {
+    color: var(--gfcb-text, #1e293b);
+    font-size: 15px;
+}
+
+.gfcb-occupancy-month-head span {
+    margin-top: 3px;
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 10px;
+}
+
+.gfcb-occupancy-month-nav {
+    display: flex;
+    gap: 5px;
+}
+
+.gfcb-occupancy-month-weekdays,
+.gfcb-occupancy-month-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.gfcb-occupancy-month-weekdays {
+    margin-bottom: 6px;
+}
+
+.gfcb-occupancy-month-weekdays span {
+    padding: 6px;
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 10px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.gfcb-occupancy-month-spacer {
+    min-height: 72px;
+}
+
+.gfcb-occupancy-month-day {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    min-height: 72px;
+    padding: 7px;
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 9px;
+    color: var(--gfcb-text, #1e293b);
+    background: #fff;
+    cursor: pointer;
+    text-align: right;
+    transition:
+        border-color .15s ease,
+        box-shadow .15s ease,
+        transform .15s ease;
+}
+
+.gfcb-occupancy-month-day:hover,
+.gfcb-occupancy-month-day:focus {
+    z-index: 3;
+    border-color: var(--gfcb-accent, #6366f1);
+    outline: none;
+    box-shadow:
+        0 10px 25px rgba(15, 23, 42, .10),
+        0 0 0 2px color-mix(
+            in srgb,
+            var(--gfcb-accent, #6366f1) 15%,
+            transparent
+        );
+    transform: translateY(-2px);
+}
+
+.gfcb-occupancy-month-day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 20px;
+}
+
+.gfcb-occupancy-month-day-head b {
+    color: var(--gfcb-text, #1e293b);
+    font-size: 17px;
+    line-height: 1;
+}
+
+.gfcb-occupancy-month-day-head em {
+    padding: 2px 6px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--gfcb-accent, #6366f1);
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 900;
+}
+
+.gfcb-occupancy-month-holiday {
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+    padding: 3px 6px;
+    border-radius: 6px;
+    color: #fff;
+    background: var(--gfcb-day-holiday, #7f1d3a);
+    font-size: 8px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-month-day.is-weekend:not(.is-official-holiday)
+.gfcb-occupancy-month-holiday {
+    background: var(--gfcb-day-off, #c47f17);
+}
+
+.gfcb-occupancy-month-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: auto;
+}
+
+.gfcb-occupancy-month-metric {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    padding: 4px 6px;
+    border-radius: 7px;
+}
+
+.gfcb-occupancy-month-metric b,
+.gfcb-occupancy-month-metric small {
+    display: block;
+}
+
+.gfcb-occupancy-month-metric b {
+    font-size: 11px;
+}
+
+.gfcb-occupancy-month-metric small {
+    overflow: hidden;
+    font-size: 7px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-month-metric.is-booking {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.gfcb-occupancy-month-metric.is-capacity {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.gfcb-occupancy-month-action,
+.gfcb-occupancy-month-free {
+    display: block;
+    overflow: hidden;
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-size: 8px;
+    font-weight: 800;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-month-action {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.gfcb-occupancy-month-free {
+    color: #047857;
+    background: #ecfdf5;
+}
+
+.gfcb-occupancy-month-day.is-medium {
+    border-color: #bfdbfe;
+}
+
+.gfcb-occupancy-month-day.is-high {
+    border-color: #fed7aa;
+    background: #fffaf3;
+}
+
+.gfcb-occupancy-month-day.is-full {
+    border-color: #fecaca;
+    background: #fff7f7;
+}
+
+.gfcb-occupancy-month-day.is-free {
+    border-color: #bbf7d0;
+    background: #fbfffd;
+}
+
+.gfcb-occupancy-month-day.is-unavailable {
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #f8fafc,
+            #f8fafc 7px,
+            #eef2f7 7px,
+            #eef2f7 14px
+        );
+}
+
+.gfcb-occupancy-month-day.is-official-holiday {
+    border-color: color-mix(
+        in srgb,
+        var(--gfcb-day-holiday, #7f1d3a) 55%,
+        var(--gfcb-line, #e5e7eb)
+    );
+}
+
+.gfcb-occupancy-month-day.is-weekend {
+    border-color: color-mix(
+        in srgb,
+        var(--gfcb-day-off, #c47f17) 45%,
+        var(--gfcb-line, #e5e7eb)
+    );
+}
+
+.gfcb-occupancy-month-day.temporal-past {
+    opacity: .62;
+}
+
+.gfcb-occupancy-month-day.temporal-today {
+    border-width: 2px;
+    border-color: var(--gfcb-accent, #6366f1);
+    box-shadow: 0 0 0 2px color-mix(
+        in srgb,
+        var(--gfcb-accent, #6366f1) 12%,
+        transparent
+    );
+}
+.gfcb-occupancy-month-day.has-reservations {
+    border-color: color-mix(
+        in srgb,
+        var(--gfcb-accent, #6366f1) 48%,
+        var(--gfcb-line, #e5e7eb)
+    );
+    background: color-mix(
+        in srgb,
+        var(--gfcb-accent-soft, #eef2ff) 72%,
+        #fff
+    );
+    box-shadow:
+        inset 0 3px 0 var(--gfcb-accent, #6366f1),
+        0 5px 16px rgba(99, 102, 241, .08);
+}
+
+.gfcb-occupancy-month-day.has-reservations
+.gfcb-occupancy-month-day-head b {
+    color: var(--gfcb-accent, #6366f1);
+}
+
+.gfcb-occupancy-month-day.has-reservations
+.gfcb-occupancy-month-metric.is-booking {
+    color: #fff;
+    background: var(--gfcb-accent, #6366f1);
+}
+
+.gfcb-occupancy-month-day.has-actions {
+    border-color: var(--gfcb-danger, #ef4444);
+    box-shadow:
+        inset 0 3px 0 var(--gfcb-danger, #ef4444),
+        0 5px 16px rgba(239, 68, 68, .10);
+}
+
+.gfcb-occupancy-month-unavailable {
+    display: block;
+    padding: 3px 6px;
+    border-radius: 6px;
+    color: #64748b;
+    background: #e2e8f0;
+    font-size: 8px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.gfcb-occupancy-month-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 100px;
+}
+
+.gfcb-occupancy-month-loading[hidden],
+.gfcb-occupancy-month-error[hidden] {
+    display: none !important;
+}
+
+.gfcb-occupancy-month-error {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #b91c1c;
+    background: #fef2f2;
+    font-size: 11px;
+}
+
+.gfcb-occupancy.is-month-collapsed
+.gfcb-occupancy-month-weekdays,
+.gfcb-occupancy.is-month-collapsed
+.gfcb-occupancy-month-grid,
+.gfcb-occupancy.is-month-collapsed
+.gfcb-occupancy-month-loading,
+.gfcb-occupancy.is-month-collapsed
+.gfcb-occupancy-month-error {
+    display: none !important;
+}
+
+.gfcb-occupancy.is-month-collapsed
+.gfcb-occupancy-month {
+    padding-bottom: 8px;
+}
+
+.gfcb-occupancy.is-month-collapsed
+.gfcb-occupancy-month-head {
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .gfcb-occupancy-month-grid,
+    .gfcb-occupancy-month-weekdays {
+        min-width: 760px;
+    }
+
+    .gfcb-occupancy-month {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 700px) {
+    .gfcb-occupancy-month-head {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .gfcb-occupancy-month-nav,
+    .gfcb-occupancy-month-nav .button {
+        width: 100%;
+    }
+
+    .gfcb-occupancy-month-nav .button {
+        flex: 1;
+    }
+}
+
+.gfcb-occupancy-density,
+.gfcb-occupancy-zoom {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 10px;
+    background: var(--gfcb-bg, #f8fafc);
+}
+
+.gfcb-occupancy-density button,
+.gfcb-occupancy-zoom button {
+    min-height: 30px;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 7px;
+    color: var(--gfcb-text-soft, #64748b);
+    background: transparent;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.gfcb-occupancy-density button.is-active,
+.gfcb-occupancy-zoom button.is-active {
+    color: #fff;
+    background: var(--gfcb-accent, #6366f1);
+}
+
+.gfcb-occupancy-toolbar {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 9px;
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 12px;
+    background: var(--gfcb-bg, #f8fafc);
+}
+
+.gfcb-occupancy-toolbar label {
+    display: flex;
+    flex: 1 1 160px;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+}
+
+.gfcb-occupancy-toolbar label > span {
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.gfcb-occupancy-toolbar select,
+.gfcb-occupancy-toolbar input[type="search"] {
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    border-color: var(--gfcb-line, #dbe3ee);
+    border-radius: 9px;
+    background: #fff;
+    font-size: 12px;
+}
+
+.gfcb-occupancy-nav {
+    display: flex;
+    gap: 5px;
+}
+
+.gfcb-occupancy-check {
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 9px;
+    border: 1px solid var(--gfcb-line, #dbe3ee);
+    border-radius: 9px;
+    background: #fff;
+}
+
+.gfcb-occupancy-check span {
+    color: var(--gfcb-text, #334155) !important;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-period {
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.gfcb-occupancy-period-label {
+    color: var(--gfcb-text, #1e293b);
+    font-size: 14px;
+}
+
+.gfcb-occupancy-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.gfcb-occupancy-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 10px;
+}
+
+.gfcb-occupancy-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+}
+
+.gfcb-occupancy-legend .is-free {
+    background: #d1fae5;
+}
+
+.gfcb-occupancy-legend .is-partial {
+    background: #bfdbfe;
+}
+
+.gfcb-occupancy-legend .is-full {
+    background: #fecaca;
+}
+
+.gfcb-occupancy-legend .is-unavailable {
+    background: #e2e8f0;
+}
+
+.gfcb-occupancy-legend .is-offday {
+    background: var(--gfcb-day-off, #c47f17);
+}
+
+.gfcb-occupancy-legend .is-holiday {
+    background: var(--gfcb-day-holiday, #7f1d3a);
+}
+
+.gfcb-occupancy-summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    margin: 9px 0 12px;
+}
+
+.gfcb-occupancy-summary > div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    min-height: 46px;
+    padding: 8px 11px;
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .035);
+}
+
+.gfcb-occupancy-summary > div::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: 0;
+    bottom: 9px;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+    background: var(--gfcb-accent, #6366f1);
+}
+
+.gfcb-occupancy-summary > div.is-danger::before {
+    background: var(--gfcb-danger, #ef4444);
+}
+
+.gfcb-occupancy-summary span {
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 10px;
+}
+
+.gfcb-occupancy-summary b {
+    color: var(--gfcb-text, #1e293b);
+    font-size: 18px;
+}
+
+.gfcb-occupancy-summary .is-danger b {
+    color: var(--gfcb-danger, #ef4444);
+}
+
+.gfcb-occupancy-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 80px;
+}
+
+.gfcb-occupancy-loading[hidden],
+.gfcb-occupancy-error[hidden],
+.gfcb-occupancy-drawer[hidden],
+.gfcb-occupancy-drawer-backdrop[hidden] {
+    display: none !important;
+}
+
+.gfcb-occupancy-error,
+.gfcb-occupancy-empty {
+    padding: 16px;
+    border: 1px dashed var(--gfcb-line, #cbd5e1);
+    border-radius: 10px;
+    color: var(--gfcb-text-soft, #64748b);
+    background: var(--gfcb-bg, #f8fafc);
+    text-align: center;
+}
+
+.gfcb-occupancy-error {
+    margin-bottom: 12px;
+    border-color: #fecaca;
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
+.gfcb-occupancy-board {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gfcb-occupancy-calendar-block {
+    overflow: hidden;
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, .03),
+        0 8px 22px rgba(15, 23, 42, .045);
+}
+
+.gfcb-occupancy-calendar-head {
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 58px;
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--gfcb-line, #e5e7eb);
+    background:
+        linear-gradient(
+            90deg,
+            color-mix(
+                in srgb,
+                var(--gfcb-calendar-color) 8%,
+                #fff
+            ),
+            #fff 72%
+        );
+}
+
+.gfcb-occupancy-calendar-name {
+    gap: 8px;
+}
+
+.gfcb-occupancy-calendar-name i {
+    width: 8px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--gfcb-calendar-color);
+}
+
+.gfcb-occupancy-calendar-name strong,
+.gfcb-occupancy-calendar-name span {
+    display: block;
+}
+
+.gfcb-occupancy-calendar-name strong {
+    color: var(--gfcb-text, #1e293b);
+    font-size: 13px;
+}
+
+.gfcb-occupancy-calendar-name span {
+    margin-top: 2px;
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 10px;
+}
+
+.gfcb-occupancy-calendar-stats {
+    gap: 6px;
+}
+
+.gfcb-occupancy-calendar-stats span {
+    padding: 3px 7px;
+    border-radius: 999px;
+    color: var(--gfcb-text-soft, #64748b);
+    background: #fff;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.gfcb-occupancy-scroller {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.gfcb-occupancy-axis,
+.gfcb-occupancy-row {
+    display: grid;
+    grid-template-columns:
+        140px
+        repeat(
+            var(--gfcb-axis-columns),
+            minmax(58px, 1fr)
+        );
+    min-width: max-content;
+}
+
+.gfcb-occupancy-axis {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--gfcb-line, #e5e7eb);
+    background: #f8fafc;
+}
+
+.gfcb-occupancy-axis > div {
+    overflow: hidden;
+    padding: 7px 5px;
+    border-inline-start: 1px solid var(--gfcb-line, #e5e7eb);
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-axis-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.gfcb-occupancy-axis-cell span,
+.gfcb-occupancy-axis-cell small {
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-axis-cell small {
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 7px;
+}
+
+.gfcb-occupancy-axis-cell.is-official-holiday {
+    color: var(--gfcb-day-holiday, #7f1d3a);
+    background: color-mix(
+        in srgb,
+        var(--gfcb-day-holiday, #7f1d3a) 8%,
+        #fff
+    );
+}
+
+.gfcb-occupancy-axis-cell.is-official-holiday small {
+    color: var(--gfcb-day-holiday, #7f1d3a);
+}
+
+.gfcb-occupancy-axis-cell.is-fixed-offday,
+.gfcb-occupancy-axis-cell.is-weekend {
+    color: var(--gfcb-day-off, #c47f17);
+    background: color-mix(
+        in srgb,
+        var(--gfcb-day-off, #c47f17) 8%,
+        #fff
+    );
+}
+
+.gfcb-occupancy-axis-title,
+.gfcb-occupancy-row-title {
+    position: sticky;
+    right: 0;
+    z-index: 6;
+    border-inline-start: 0 !important;
+}
+
+.gfcb-occupancy-axis-title {
+    background: #f8fafc;
+}
+
+.gfcb-occupancy-row {
+    border-bottom: 1px solid var(--gfcb-line, #eef2f7);
+}
+
+.gfcb-occupancy-row:last-child {
+    border-bottom: 0;
+}
+
+.gfcb-occupancy-row-title {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 7px 10px;
+    background: #fff;
+}
+
+.gfcb-occupancy-row-title strong {
+    color: var(--gfcb-text, #334155);
+    font-size: 10px;
+}
+
+.gfcb-occupancy-row-grid {
+    --gfcb-event-lanes: 1;
+
+    position: relative;
+    display: grid;
+    grid-column: 2 / -1;
+    grid-template-columns:
+        repeat(
+            var(--gfcb-axis-columns),
+            minmax(58px, 1fr)
+        );
+    grid-template-rows:
+        22px
+        repeat(
+            var(--gfcb-event-lanes),
+            minmax(32px, auto)
+        );
+    min-height: calc(
+        22px
+        + (
+            var(--gfcb-event-lanes)
+            * 34px
+        )
+    );
+}
+
+.gfcb-occupancy-cell {
+    display: flex;
+    grid-row:
+        1
+        / span
+        calc(
+            var(--gfcb-event-lanes)
+            + 1
+        );
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 100%;
+    padding: 3px;
+    border-inline-start: 1px solid var(--gfcb-line, #eef2f7);
+    background: #fff;
+}
+
+.gfcb-occupancy-cell span {
+    color: #047857;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.gfcb-occupancy-cell.is-free {
+    background: #ecfdf5;
+}
+
+.gfcb-occupancy-cell.is-partial {
+    background: #eff6ff;
+}
+
+.gfcb-occupancy-cell.is-full {
+    background: #fef2f2;
+}
+
+.gfcb-occupancy-cell.is-unavailable {
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #f8fafc,
+            #f8fafc 6px,
+            #eef2f7 6px,
+            #eef2f7 12px
+        );
+}
+
+.gfcb-occupancy-cell.is-fixed-offday {
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            color-mix(
+                in srgb,
+                var(--gfcb-day-off, #c47f17) 5%,
+                #fff
+            ),
+            color-mix(
+                in srgb,
+                var(--gfcb-day-off, #c47f17) 5%,
+                #fff
+            ) 6px,
+            color-mix(
+                in srgb,
+                var(--gfcb-day-off, #c47f17) 12%,
+                #fff
+            ) 6px,
+            color-mix(
+                in srgb,
+                var(--gfcb-day-off, #c47f17) 12%,
+                #fff
+            ) 12px
+        );
+}
+
+.gfcb-occupancy-cell.is-official-holiday {
+    box-shadow: inset 0 3px 0 var(--gfcb-day-holiday, #7f1d3a);
+}
+
+.gfcb-occupancy-cell.is-weekend {
+    box-shadow: inset 0 3px 0 var(--gfcb-day-off, #c47f17);
+}
+
+.gfcb-occupancy-cell.is-current-time {
+    position: relative;
+    box-shadow:
+        inset 3px 0 0 var(--gfcb-danger, #ef4444),
+        inset -3px 0 0 var(--gfcb-danger, #ef4444);
+}
+
+.gfcb-occupancy-cell.is-current-time::before {
+    content: "اکنون";
+    position: absolute;
+    top: 2px;
+    right: 50%;
+    z-index: 4;
+    padding: 1px 4px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--gfcb-danger, #ef4444);
+    font-size: 6px;
+    font-weight: 900;
+    line-height: 1.4;
+    transform: translateX(50%);
+}
+
+.gfcb-occupancy-event {
+    position: relative;
+    z-index: 3;
+    grid-column:
+        var(--gfcb-event-start)
+        / span
+        var(--gfcb-event-span);
+    grid-row: var(--gfcb-event-lane);
+    align-self: center;
+    overflow: hidden;
+    min-height: 31px;
+    margin: 5px 2px;
+    padding: 4px 7px;
+    border: 0;
+    border-inline-start: 4px solid var(--gfcb-event-color);
+    border-radius: 7px;
+    color: #fff;
+    background: var(--gfcb-event-color);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, .15);
+    cursor: pointer;
+    text-align: right;
+}
+
+.gfcb-occupancy-event strong,
+.gfcb-occupancy-event span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-event strong {
+    font-size: 9px;
+}
+
+.gfcb-occupancy-event span {
+    margin-top: 1px;
+    opacity: .9;
+    font-size: 8px;
+}
+
+.gfcb-occupancy-event small {
+    display: block;
+    overflow: hidden;
+    margin-top: 2px;
+    opacity: .82;
+    font-size: 7px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gfcb-occupancy-event.is-past {
+    opacity: .48;
+    filter: grayscale(.35);
+}
+
+.gfcb-occupancy-event.is-current {
+    box-shadow:
+        0 0 0 2px var(--gfcb-success, #10b981),
+        0 5px 14px rgba(16, 185, 129, .25);
+}
+
+.gfcb-occupancy-event.needs-action::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 7px;
+    height: 7px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: var(--gfcb-danger, #ef4444);
+}
+
+.gfcb-occupancy.is-compact .gfcb-occupancy-row-title,
+.gfcb-occupancy.is-compact .gfcb-occupancy-row-grid,
+.gfcb-occupancy.is-compact .gfcb-occupancy-cell {
+    min-height: 34px;
+}
+
+.gfcb-occupancy.is-compact .gfcb-occupancy-event {
+    min-height: 24px;
+    margin: 4px 1px;
+    padding: 2px 5px;
+}
+
+.gfcb-occupancy.is-compact .gfcb-occupancy-event span,
+.gfcb-occupancy.is-compact .gfcb-occupancy-event small {
+    display: none;
+}
+
+.gfcb-occupancy-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100050;
+    background: rgba(15, 23, 42, .42);
+}
+
+.gfcb-occupancy-drawer {
+    position: fixed;
+    top: 32px;
+    right: 0;
+    bottom: 0;
+    z-index: 100051;
+    width: min(390px, 92vw);
+    padding: 48px 18px 20px;
+    background: #fff;
+    box-shadow: -20px 0 55px rgba(15, 23, 42, .22);
+    overflow-y: auto;
+}
+
+.gfcb-occupancy-drawer-close {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    color: #475569;
+    background: #f1f5f9;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.gfcb-occupancy-drawer-kicker {
+    color: var(--gfcb-accent, #6366f1);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.gfcb-occupancy-drawer-content h3 {
+    margin: 5px 0 16px;
+    color: var(--gfcb-text, #1e293b);
+    font-size: 19px;
+}
+
+.gfcb-occupancy-drawer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--gfcb-line, #eef2f7);
+}
+
+.gfcb-occupancy-drawer-row span {
+    color: var(--gfcb-text-soft, #64748b);
+    font-size: 11px;
+}
+
+.gfcb-occupancy-drawer-row b {
+    color: var(--gfcb-text, #1e293b);
+    font-size: 11px;
+    text-align: left;
+}
+
+.gfcb-occupancy-drawer-alert {
+    margin: 14px 0;
+    padding: 9px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #b91c1c;
+    background: #fef2f2;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.gfcb-occupancy-drawer-content .button-primary {
+    width: 100%;
+    margin-top: 16px;
+    text-align: center;
+}
+
+@media (max-width: 1000px) {
+    .gfcb-occupancy-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gfcb-occupancy-toolbar label {
+        flex-basis: 220px;
+    }
+}
+
+@media (max-width: 700px) {
+    .gfcb-occupancy {
+        padding: 12px;
+    }
+
+    .gfcb-occupancy-head,
+    .gfcb-occupancy-period,
+    .gfcb-occupancy-calendar-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gfcb-occupancy-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .gfcb-occupancy-nav,
+    .gfcb-occupancy-nav .button,
+    .gfcb-occupancy-zoom,
+    .gfcb-occupancy-toolbar label {
+        width: 100%;
+    }
+
+    .gfcb-occupancy-nav .button,
+    .gfcb-occupancy-zoom button {
+        flex: 1;
+    }
+
+    .gfcb-occupancy-axis,
+    .gfcb-occupancy-row {
+        grid-template-columns:
+            105px
+            repeat(
+                var(--gfcb-axis-columns),
+                minmax(52px, 1fr)
+            );
+    }
+    
+    .gfcb-occupancy-head-actions {
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .gfcb-occupancy-updated {
+        width: 100%;
+    }
+
+    .gfcb-occupancy-refresh,
+    .gfcb-occupancy-density {
+        flex: 1;
+    }
+}

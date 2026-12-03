@@ -1,0 +1,149 @@
+/* ================= تقویم انتخاب تاریخ شمسی (jdp) — نسل ۶.۲ ================= */
+.gfcb-jdp{
+    position:fixed;
+    z-index:100001;
+    width:280px;
+    background:#fff;
+    border:1px solid var(--gfcb-line,#e5e7eb);
+    border-radius:14px;
+    box-shadow:0 12px 34px rgba(15,23,42,.18);
+    padding:12px;
+    direction:rtl;
+    font-family:inherit;
+    will-change:top,left;
+}
+.gfcb-jdp-head{
+    display:grid;
+    grid-template-columns:32px minmax(0,1fr) 32px;
+    align-items:center;
+    gap:6px;
+    margin-bottom:10px;
+}
+.gfcb-jdp-title{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 76px;
+    align-items:center;
+    gap:4px;
+    min-width:0;
+}
+.gfcb-jdp .gfcb-jdp-select{
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    height:32px;
+    min-height:32px;
+    margin:0;
+    padding:4px 3px;
+    border:1px solid var(--gfcb-line,#e5e7eb);
+    border-radius:8px;
+    background:#fff;
+    color:var(--gfcb-text,#1e293b);
+    font:inherit;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.4;
+    text-align:center;
+    direction:rtl;
+    appearance:auto;
+    box-shadow:none;
+}
+.gfcb-jdp .gfcb-jdp-nav{
+    box-sizing:border-box;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:32px;
+    min-width:32px;
+    max-width:32px;
+    height:32px;
+    min-height:32px;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:9px;
+    background:var(--gfcb-accent-soft,#eef2ff);
+    color:var(--gfcb-accent,#4f46e5);
+    font-family:Arial,sans-serif;
+    font-size:25px;
+    font-weight:400;
+    line-height:1;
+    text-align:center;
+    text-decoration:none;
+    direction:ltr;
+    cursor:pointer;
+    appearance:none;
+    box-shadow:none;
+    transform:none;
+    transition:background .15s,color .15s;
+}
+.gfcb-jdp .gfcb-jdp-nav:hover{
+    background:var(--gfcb-accent,#4f46e5);
+    color:#fff;
+}
+.gfcb-jdp .gfcb-jdp-nav:focus-visible,
+.gfcb-jdp .gfcb-jdp-select:focus-visible{
+    outline:2px solid var(--gfcb-accent,#4f46e5);
+    outline-offset:2px;
+}
+.gfcb-jdp-weekdays,.gfcb-jdp-grid{
+    display:grid; grid-template-columns:repeat(7,1fr); gap:4px;
+}
+.gfcb-jdp-months{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-top:8px;
+}
+.gfcb-jdp-month{
+    border:1px solid #e2e8f0;
+    background:#fff;
+    border-radius:12px;
+    padding:10px 6px;
+    font-weight:800;
+    color:#334155;
+    cursor:pointer;
+}
+.gfcb-jdp-month:hover,
+.gfcb-jdp-month.active{
+    background:var(--gfcb-accent,#6366f1);
+    color:#fff;
+    border-color:var(--gfcb-accent,#6366f1);
+}
+.gfcb-jdp-weekdays{ margin-bottom:6px; }
+.gfcb-jdp-weekdays span{
+    text-align:center; font-size:11px; font-weight:700; color:var(--gfcb-text-soft,#94a3b8);
+}
+.gfcb-jdp-day{
+    text-align:center; padding:7px 0; border-radius:9px; cursor:pointer; font-size:13px;
+    color:var(--gfcb-text,#334155); user-select:none; transition:background .12s, color .12s;
+}
+.gfcb-jdp-day:hover{ background:var(--gfcb-accent-soft,#eef2ff); }
+.gfcb-jdp-day.empty{ cursor:default; }
+.gfcb-jdp-day.empty:hover{ background:transparent; }
+.gfcb-jdp-day.today{ border:1.5px solid var(--gfcb-accent,#6366f1); font-weight:700; }
+.gfcb-jdp-day.sel{
+    background:var(--gfcb-accent,#6366f1); color:#fff; font-weight:800;
+}
+.gfcb-jdp-day.week-sel{
+    background:#eef2ff !important;
+    color:#4338ca !important;
+    font-weight:800 !important;
+}
+
+.gfcb-jdp-day.week-start{
+    background:var(--gfcb-accent,#6366f1) !important;
+    color:#fff !important;
+    border-radius:10px !important;
+}
+.gfcb-jdp-foot{
+    display:flex; gap:8px; margin-top:10px; padding-top:10px;
+    border-top:1px solid var(--gfcb-line,#e5e7eb);
+}
+.gfcb-jdp-today,.gfcb-jdp-clear{
+    flex:1; padding:8px; border-radius:9px; cursor:pointer; font-size:12px; font-weight:700;
+    border:1px solid var(--gfcb-line,#e5e7eb); background:#fff; color:var(--gfcb-text,#334155);
+    transition:background .15s, border-color .15s;
+}
+.gfcb-jdp-today:hover{ background:var(--gfcb-accent,#4f46e5); color:#fff; border-color:var(--gfcb-accent,#4f46e5); }
+.gfcb-jdp-clear:hover{ background:var(--gfcb-danger,#ef4444); color:#fff; border-color:var(--gfcb-danger,#ef4444); }

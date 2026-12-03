@@ -1,0 +1,544 @@
+/* GFCB Admin — فرم ساخت/ویرایش تقویم (نسل مدرن، ایزوله زیر .gfcb-cf). مبتنی بر توکن‌های تم. */
+
+.gfcb-cf {
+    --cf-radius: 14px;
+    --cf-radius-sm: 10px;
+    --cf-gap: 16px;
+    background: var(--gfcb-card, #fff);
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 1px 3px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.04);
+    color: var(--gfcb-text, #1e293b);
+    max-width: 1100px;
+}
+
+/* ---- نوار خطا ---- */
+.gfcb-cf .gfcb-cf-error {
+    display: none;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: var(--cf-radius-sm);
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: var(--gfcb-danger, #ef4444);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+/* ---- نوار مراحل (stepper) ---- */
+.gfcb-cf .gfcb-wz-bar {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 22px;
+}
+.gfcb-cf .gfcb-wz-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: var(--cf-radius);
+    background: var(--gfcb-bg, #f8fafc);
+    border: 1.5px solid var(--gfcb-line, #e5e7eb);
+    color: var(--gfcb-text-soft, #64748b);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s ease;
+    user-select: none;
+}
+.gfcb-cf .gfcb-wz-tab:hover { border-color: var(--gfcb-accent, #6366f1); color: var(--gfcb-accent, #6366f1); }
+.gfcb-cf .gfcb-wz-tab.active {
+    background: var(--gfcb-accent, #6366f1);
+    border-color: var(--gfcb-accent, #6366f1);
+    color: #fff;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--gfcb-accent, #6366f1) 30%, transparent);
+}
+
+/* ---- استپ‌ها ---- */
+.gfcb-cf .gfcb-wz-step { display: none; }
+.gfcb-cf .gfcb-wz-step.active { display: block; animation: gfcbFade .18s ease; }
+@keyframes gfcbFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---- labelها و فیلدها ---- */
+.gfcb-cf label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gfcb-text-soft, #64748b);
+    margin: 0 0 6px;
+}
+.gfcb-cf input[type="text"],
+.gfcb-cf input[type="number"],
+.gfcb-cf select,
+.gfcb-cf textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1.5px solid var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius-sm);
+    background: var(--gfcb-card, #fff);
+    color: var(--gfcb-text, #1e293b);
+    font-size: 13px;
+    font-family: inherit;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.gfcb-cf input:focus,
+.gfcb-cf select:focus,
+.gfcb-cf textarea:focus {
+    outline: none;
+    border-color: var(--gfcb-accent, #6366f1);
+    box-shadow: 0 0 0 3px var(--gfcb-accent-soft, #eef2ff);
+}
+.gfcb-cf input.gfcb-locked,
+.gfcb-cf select.gfcb-locked,
+.gfcb-cf select:disabled,
+.gfcb-cf input[readonly]:not(.gfcb-jdate) {
+    background: var(--gfcb-bg, #f8fafc);
+    color: var(--gfcb-text-soft, #64748b);
+    cursor: not-allowed;
+}
+.gfcb-cf .gfcb-c-name { font-size: 15px; font-weight: 700; padding: 12px 14px; }
+
+/* ---- کارت‌های تنظیمات ---- */
+.gfcb-cf .gfcb-wz-card {
+    background: var(--gfcb-bg, #f8fafc);
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius);
+    padding: 16px;
+}
+
+/* ---- گریدها/ردیف‌ها ---- */
+.gfcb-cf .gfcb-wz-base-row,
+.gfcb-cf .gfcb-wz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--cf-gap);
+    margin: 0 0 var(--cf-gap);
+}
+.gfcb-cf .gfcb-cf-row { display: grid; gap: var(--cf-gap); margin: 0 0 var(--cf-gap); }
+.gfcb-cf .gfcb-cf-row-4 { grid-template-columns: repeat(4, 1fr); }
+.gfcb-cf .gfcb-cf-row-2 { grid-template-columns: repeat(2, 1fr); }
+.gfcb-cf .gfcb-cf-field { min-width: 0; }
+@media (max-width: 820px) {
+    .gfcb-cf .gfcb-cf-row-4 { grid-template-columns: repeat(2, 1fr); }
+    .gfcb-cf .gfcb-cf-row-2 { grid-template-columns: 1fr; }
+}
+
+/* ---- هینت‌ها ---- */
+.gfcb-cf .gfcb-wz-hint,
+.gfcb-cf .gfcb-new-hint,
+.gfcb-cf .gfcb-ff-hint {
+    font-size: 12px;
+    color: var(--gfcb-text-soft, #64748b);
+    line-height: 1.7;
+    margin: 8px 0 14px;
+}
+.gfcb-cf .gfcb-wz-hint-warn {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 10px 12px;
+    border-radius: var(--cf-radius-sm);
+}
+
+/* ---- روزهای تعطیل ---- */
+.gfcb-cf .gfcb-offdays { display: flex; flex-wrap: wrap; gap: 8px; }
+.gfcb-cf .gfcb-offday-chip {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 0; height: 28px; padding: 0 10px;
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: 999px;
+    background: var(--gfcb-card, #fff);
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+    transition: all .15s ease;
+}
+.gfcb-cf .gfcb-offday-chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.gfcb-cf .gfcb-offday-chip:hover { border-color: #fca5a5; background: #fef2f2; color: var(--gfcb-danger, #ef4444); }
+.gfcb-cf .gfcb-offday-chip:has(input:checked) {
+    border-color: var(--gfcb-danger, #ef4444);
+    background: linear-gradient(135deg, #f87171, var(--gfcb-danger, #ef4444));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(239,68,68,.22);
+}
+
+/* ---- پله‌ها و قوانین (ردیف‌های flat) ---- */
+.gfcb-cf .gfcb-tiers-wrap { background: var(--gfcb-accent-soft, #eef2ff); border: 1px solid var(--gfcb-line, #e5e7eb); border-radius: var(--cf-radius); padding: 16px; margin: 0 0 var(--cf-gap); }
+.gfcb-cf .gfcb-tier-row,
+.gfcb-cf .gfcb-rule-row {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    background: var(--gfcb-card, #fff);
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius-sm);
+    padding: 10px 12px; margin: 0 0 8px;
+}
+.gfcb-cf .gfcb-rule-row input { width: 90px; margin: 0; }
+.gfcb-cf .gfcb-tier-row input { margin: 0; }
+.gfcb-cf .gfcb-tier-row .gfcb-t-min,
+.gfcb-cf .gfcb-tier-row .gfcb-t-max { flex: 0 0 52px; width: 52px; }
+.gfcb-cf .gfcb-tier-row .gfcb-t-inv { width: 60px; }
+.gfcb-cf .gfcb-tier-row .gfcb-t-price {width: 130px; }
+.gfcb-cf .gfcb-tier-row .gfcb-t-del { flex: 0 0 30px; margin-inline-start: auto; }
+.gfcb-cf .gfcb-tier-row-flat { flex-wrap: nowrap; }
+.gfcb-cf .gfcb-rule-txt { font-size: 12.5px; color: var(--gfcb-text-soft, #64748b); font-weight: 600; }
+.gfcb-cf .gfcb-t-del,
+.gfcb-cf .gfcb-r-del {
+    margin-inline-start: auto;
+    width: 30px; height: 30px; border: none; border-radius: 8px;
+    background: #fef2f2; color: var(--gfcb-danger, #ef4444);
+    font-size: 18px; line-height: 1; cursor: pointer;
+}
+.gfcb-cf .gfcb-t-add,
+.gfcb-cf .gfcb-r-add {
+    border: 1.5px dashed var(--gfcb-accent, #6366f1) !important;
+    background: var(--gfcb-accent-soft, #eef2ff) !important;
+    color: var(--gfcb-accent, #6366f1) !important;
+    border-radius: var(--cf-radius-sm) !important;
+    padding: 9px 18px !important;
+    font-size: 12.5px !important; font-weight: 700 !important; cursor: pointer;
+    transition: all .15s ease;
+    min-width: auto !important; height: auto !important;
+}
+.gfcb-cf .gfcb-t-add:hover,
+.gfcb-cf .gfcb-r-add:hover {
+    background: var(--gfcb-accent, #6366f1) !important;
+    color: #fff !important;
+}
+
+/* ---- بخش برچسب ویژه / رنگ ---- */
+
+.gfcb-cf input[type="color"] {
+    width: 54px; height: 42px; padding: 3px; border: 1.5px solid var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius-sm); cursor: pointer; background: var(--gfcb-card, #fff);
+}
+
+/* ---- چک‌باکس ---- */
+.gfcb-cf .gfcb-check {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--gfcb-text, #1e293b); cursor: pointer; margin: 0;
+}
+.gfcb-cf .gfcb-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gfcb-accent, #6366f1); margin: 0; }
+
+/* ---- بخش تخفیف ---- */
+.gfcb-cf .gfcb-discount-section { margin-top: var(--cf-gap); }
+.gfcb-cf .gfcb-discount-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.gfcb-cf .gfcb-discount-toggles { display: flex; flex-direction: column; gap: 10px; }
+.gfcb-cf .gfcb-discount-title { font-weight: 800; font-size: 13px; color: var(--gfcb-text, #1e293b); margin-inline-end: 10px; }
+
+/* ---- شورت‌کد ---- */
+.gfcb-cf .gfcb-shortcode-box {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--gfcb-accent-soft, #eef2ff);
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius); padding: 12px 16px; margin: 0 0 18px;
+}
+.gfcb-cf .gfcb-shortcode-value { background: var(--gfcb-card, #fff); padding: 6px 12px; border-radius: 8px; font-family: monospace; color: var(--gfcb-accent, #6366f1); font-weight: 700; }
+
+/* ---- فیلد تاریخ (رفع بهم‌ریختگی) ---- */
+.gfcb-cf .gfcb-jdate {
+    direction: ltr; text-align: left; cursor: pointer;
+    background: var(--gfcb-card, #fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E") no-repeat left 12px center;
+    padding-left: 38px;
+}
+
+/* ---- ناوبری مراحل ---- */
+.gfcb-cf .gfcb-wz-nav,
+.gfcb-cf .gfcb-form-actions {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--gfcb-line, #e5e7eb);
+}
+.gfcb-cf .gfcb-wz-next,
+.gfcb-cf .gfcb-c-save {
+    background: var(--gfcb-accent, #6366f1); color: #fff; border: none;
+    border-radius: var(--cf-radius-sm); padding: 11px 26px;
+    font-size: 13.5px; font-weight: 800; cursor: pointer; transition: all .15s ease;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--gfcb-accent, #6366f1) 28%, transparent);
+}
+.gfcb-cf .gfcb-wz-next:hover,
+.gfcb-cf .gfcb-c-save:hover { background: var(--gfcb-accent-hover, #4f46e5); }
+.gfcb-cf .gfcb-wz-prev {
+    background: transparent; color: var(--gfcb-text-soft, #64748b);
+    border: 1.5px solid var(--gfcb-line, #e5e7eb); border-radius: var(--cf-radius-sm);
+    padding: 10px 22px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.gfcb-cf .gfcb-wz-prev:hover { border-color: var(--gfcb-accent, #6366f1); color: var(--gfcb-accent, #6366f1); }
+.gfcb-cf .gfcb-c-delete {
+    background: transparent; color: var(--gfcb-danger, #ef4444);
+    border: 1.5px solid #fecaca; border-radius: var(--cf-radius-sm);
+    padding: 10px 20px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.gfcb-cf .gfcb-c-delete:hover { background: #fef2f2; }
+
+/* ---- فرم‌ساز فیلد (فقط ظرف؛ استایل کامل fd6 در بخش ۲) ---- */
+.gfcb-cf .gfcb-form-fields h3 { font-size: 15px; font-weight: 800; margin: 0 0 4px; color: var(--gfcb-text, #1e293b); }
+.gfcb-cf .gfcb-ff-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+/* ---- فیلد خطادار ---- */
+.gfcb-cf .gfcb-cf-invalid,
+.gfcb-cf .gfcb-cf-invalid:focus {
+    border-color: var(--gfcb-danger, #ef4444) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, .15) !important;
+}
+/* ============================================================
+   فرم‌ساز فیلد مشتری (fd6) — مدرن، ایزوله
+   ============================================================ */
+.gfcb-cf .gfcb-fd6 {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: var(--cf-gap);
+    align-items: start;
+}
+@media (max-width: 900px) { .gfcb-cf .gfcb-fd6 { grid-template-columns: 1fr; } }
+
+/* --- ستون canvas (پیش‌نمایش فرم) --- */
+.gfcb-cf .gfcb-fd6-canvas-col { min-width: 0; }
+.gfcb-cf .gfcb-fd6-canvas-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; padding: 0 2px;
+}
+.gfcb-cf .gfcb-fd6-canvas-head b { font-size: 14px; font-weight: 800; color: var(--gfcb-text, #1e293b); }
+.gfcb-cf .gfcb-fd6-canvas-head span { display: block; font-size: 11.5px; color: var(--gfcb-text-soft, #64748b); margin-top: 2px; }
+.gfcb-cf .gfcb-fd6-canvas {
+    background: var(--gfcb-bg, #f8fafc);
+    border: 1.5px dashed var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius);
+    padding: 14px; min-height: 220px;
+}
+
+/* --- ستون کناری (library/settings) --- */
+.gfcb-cf .gfcb-fd6-side-col { position: sticky; top: 40px; }
+.gfcb-cf .gfcb-fd6-tabs {
+    display: flex; gap: 6px; margin-bottom: 12px;
+    background: var(--gfcb-bg, #f8fafc); padding: 4px; border-radius: var(--cf-radius-sm);
+}
+.gfcb-cf .gfcb-fd6-tab {
+    flex: 1; padding: 9px; border: none; background: transparent;
+    border-radius: 8px; font-size: 12.5px; font-weight: 700; color: var(--gfcb-text-soft, #64748b);
+    cursor: pointer; transition: all .15s ease;
+}
+.gfcb-cf .gfcb-fd6-tab.active { background: var(--gfcb-card, #fff); color: var(--gfcb-accent, #6366f1); box-shadow: 0 2px 6px rgba(16,24,40,.06); }
+.gfcb-cf .gfcb-fd6-panel {
+    background: var(--gfcb-card, #fff);
+    border: 1px solid var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius); padding: 16px;
+}
+.gfcb-cf .gfcb-fd6-panel h4 { margin: 0 0 12px; font-size: 13px; font-weight: 800; color: var(--gfcb-text, #1e293b); }
+.gfcb-cf .gfcb-fd6-empty { color: var(--gfcb-text-soft, #64748b); font-size: 12.5px; text-align: center; padding: 30px 10px; }
+
+/* --- گروه‌های library --- */
+.gfcb-cf .fd6-lib-group { margin-bottom: 16px; }
+.gfcb-cf .fd6-lib-group > b { display: block; font-size: 11.5px; font-weight: 800; color: var(--gfcb-text-soft, #64748b); margin-bottom: 8px; }
+.gfcb-cf .fd6-lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gfcb-cf .fd6-add,
+.gfcb-cf .fd6-add-pack {
+    padding: 10px 8px; border: 1.5px solid var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius-sm); background: var(--gfcb-bg, #f8fafc);
+    color: var(--gfcb-text, #1e293b); font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all .15s ease; text-align: center;
+}
+.gfcb-cf .fd6-add:hover,
+.gfcb-cf .fd6-add-pack:hover {
+    border-color: var(--gfcb-accent, #6366f1);
+    background: var(--gfcb-accent-soft, #eef2ff);
+    color: var(--gfcb-accent, #6366f1);
+}
+/* پک نام = هم‌عرض کامل + کمی متمایز */
+.gfcb-cf .fd6-add-pack {
+    grid-column: 1 / -1;
+    border-style: dashed;
+    border-color: var(--gfcb-accent, #6366f1);
+    color: var(--gfcb-accent, #6366f1);
+    background: transparent;
+}
+
+/* --- کارت فیلد (پیش‌نمایش) --- */
+.gfcb-cf .gfcb-ff-card {
+    background: var(--gfcb-card, #fff);
+    border: 1.5px solid var(--gfcb-line, #e5e7eb);
+    border-radius: var(--cf-radius); margin-bottom: 10px;
+    transition: all .15s ease;
+}
+.gfcb-cf .gfcb-ff-card:hover { border-color: color-mix(in srgb, var(--gfcb-accent, #6366f1) 40%, var(--gfcb-line)); }
+.gfcb-cf .gfcb-ff-card.is-selected {
+    border-color: var(--gfcb-accent, #6366f1);
+    box-shadow: 0 0 0 3px var(--gfcb-accent-soft, #eef2ff);
+}
+.gfcb-cf .gfcb-ff-card-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px; border-bottom: 1px solid var(--gfcb-line, #e5e7eb);
+    background: var(--gfcb-bg, #f8fafc);
+    border-radius: var(--cf-radius) var(--cf-radius) 0 0;
+}
+.gfcb-cf .gfcb-ff-drag { cursor: grab; color: var(--gfcb-text-soft, #64748b); font-size: 15px; }
+.gfcb-cf .gfcb-ff-card-title { flex: 1; font-size: 13px; font-weight: 700; color: var(--gfcb-text, #1e293b); }
+.gfcb-cf .gfcb-ff-card-wbadge { font-size: 10.5px; color: var(--gfcb-text-soft, #64748b); background: var(--gfcb-card, #fff); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--gfcb-line, #e5e7eb); }
+.gfcb-cf .gfcb-ff-quickwidth { display: flex; gap: 2px; }
+.gfcb-cf .gfcb-qw {
+    width: 26px; height: 26px; border: 1px solid var(--gfcb-line, #e5e7eb);
+    background: var(--gfcb-card, #fff); border-radius: 6px; cursor: pointer;
+    font-size: 11px; color: var(--gfcb-text-soft, #64748b); transition: all .12s ease;
+}
+.gfcb-cf .gfcb-qw:hover, .gfcb-cf .gfcb-qw.active { background: var(--gfcb-accent, #6366f1); color: #fff; border-color: var(--gfcb-accent, #6366f1); }
+.gfcb-cf .gfcb-ff-card-actions { display: flex; gap: 2px; }
+.gfcb-cf .gfcb-ff-card-actions button {
+    width: 26px; height: 26px; border: none; background: transparent;
+    border-radius: 6px; cursor: pointer; color: var(--gfcb-text-soft, #64748b); font-size: 12px; transition: all .12s ease;
+}
+.gfcb-cf .gfcb-ff-card-actions button:hover { background: var(--gfcb-accent-soft, #eef2ff); color: var(--gfcb-accent, #6366f1); }
+.gfcb-cf .gfcb-ff-del:hover { background: #fef2f2 !important; color: var(--gfcb-danger, #ef4444) !important; }
+.gfcb-cf .gfcb-ff-preview { padding: 12px; }
+
+/* --- پنل تنظیمات فیلد (settings) --- */
+.gfcb-cf .gfcb-fd6-settings label { margin-top: 10px; }
+.gfcb-cf .gfcb-fd6-settings .gfcb-check { margin-top: 10px; }
+/* هاله‌ی قرمز روی باکس خطادار (مثلاً باکس پله‌ها) — نسل ۵.۸ */
+.gfcb-box-invalid{
+    border:2px solid #ef4444 !important;
+    box-shadow:0 0 0 4px rgba(239,68,68,.25), 0 0 14px rgba(239,68,68,.35) !important;
+    border-radius:14px !important;
+    animation:gfcbPulse 1s ease-in-out 2;
+    transition:box-shadow .2s ease, border-color .2s ease;
+}
+@keyframes gfcbPulse{
+    0%,100%{ box-shadow:0 0 0 4px rgba(239,68,68,.25), 0 0 14px rgba(239,68,68,.30); }
+    50%{ box-shadow:0 0 0 6px rgba(239,68,68,.40), 0 0 22px rgba(239,68,68,.55); }
+}
+
+/* سوییچ شیک (toggle) — تب فیلدهای مشتری */
+.gfcb-cf label.gfcb-switch{ display:inline-flex !important; align-items:center; gap:10px; cursor:pointer; user-select:none; margin:0; }
+.gfcb-cf label.gfcb-switch input[type="checkbox"]{
+    position:absolute !important; opacity:0 !important; width:1px !important; height:1px !important;
+    margin:0 !important; padding:0 !important; pointer-events:none;
+}
+.gfcb-cf label.gfcb-switch .gfcb-switch-track{
+    position:relative; display:inline-block; width:46px; height:26px; border-radius:999px;
+    background:#cbd5e1; transition:background .2s ease; flex:0 0 auto;
+}
+.gfcb-cf label.gfcb-switch .gfcb-switch-track::after{
+    content:""; position:absolute; top:3px; right:3px; width:20px; height:20px;
+    border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25);
+    transition:transform .2s ease;
+}
+.gfcb-cf label.gfcb-switch input[type="checkbox"]:checked + .gfcb-switch-track{ background:#6a7fdb; }
+.gfcb-cf label.gfcb-switch input[type="checkbox"]:checked + .gfcb-switch-track::after{ transform:translateX(-20px); }
+.gfcb-cf label.gfcb-switch .gfcb-switch-label{ font-weight:700; }
+
+/* برچسب‌های واحد در تقویم پیش‌نمایش ادمین — رنگ از تم (هماهنگ با فرانت) */
+.gfcb-adm-grid .badge {
+    display: inline-block;
+    max-width: calc(100% - 8px);
+    overflow: hidden;
+    padding: 1px 7px;
+    border-radius: 999px;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gfcb-adm-grid .badge.off {
+    background: var(--gfcb-day-off, #c47f17);
+}
+
+.gfcb-adm-grid .badge.official {
+    background: var(--gfcb-day-holiday, #7f1d3a);
+}
+
+.gfcb-adm-grid .badge.dis {
+    background: var(--gfcb-day-disabled, #9aa7bd);
+}
+
+.gfcb-adm-grid .badge.sold {
+    background: var(--gfcb-day-soldout, #e0345a);
+}
+
+.gfcb-adm-grid .badge.sp {
+    background: var(--gfcb-unit-special, #f59e0b);
+}
+
+.gfcb-adm-grid .gfcb-day.holiday {
+    border-color: color-mix(
+        in srgb,
+        var(--gfcb-day-holiday, #7f1d3a) 52%,
+        var(--gfcb-line, #e5e7eb)
+    );
+    background: color-mix(
+        in srgb,
+        var(--gfcb-day-holiday, #7f1d3a) 10%,
+        #fff
+    );
+}
+
+.gfcb-adm-grid .gfcb-day.holiday .n {
+    color: var(--gfcb-day-holiday, #7f1d3a);
+}
+/* انتخاب‌گر ساعت دوکشویی (رزرو تا ساعت) — سازگار با فرم ایجاد و ویرایش.
+   نکته: در فرم ویرایش داخل .gfcb-wz-card است و قانون «.gfcb-wz-card select{width:100%!important}»
+   کشوها را خراب می‌کرد؛ اینجا با specificity کافی override می‌شود. */
+.gfcb-timepick{
+    display:flex !important;
+    align-items:center;
+    gap:8px;
+    padding:6px 10px;
+    border:1px solid #dbe3ef;
+    border-radius:14px;
+    background:#fff;
+    direction:ltr;
+    width:100%;
+    box-sizing:border-box;
+}
+
+.gfcb-timepick .gfcb-tp-sep{
+    flex:0 0 auto;
+    font-weight:900;
+    color:#94a3b8;
+    font-size:16px;
+    line-height:1;
+}
+
+/* override قوانین عمومی select در محیط ادمین/ویرایش/ایجاد */
+.gfcb-timepick .gfcb-tp-hh,
+.gfcb-timepick .gfcb-tp-mm,
+.gfcb-wz-card .gfcb-timepick select,
+.gfcb-cf .gfcb-timepick select,
+.gfcb-admin-wrap .gfcb-timepick select{
+    flex:1 1 0 !important;
+    width:auto !important;
+    min-width:0 !important;
+    max-width:none !important;
+    min-height:42px !important;
+    height:42px !important;
+    margin:0 !important;
+    border:1px solid #e2e8f0 !important;
+    border-radius:10px !important;
+    background:#f8fafc !important;
+    color:#16233d !important;
+    font-weight:800 !important;
+    font-size:14px !important;
+    text-align:center !important;
+    text-align-last:center !important;
+    padding:0 8px !important;
+    cursor:pointer !important;
+    appearance:none !important;
+    -webkit-appearance:none !important;
+    box-shadow:none !important;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+}
+
+.gfcb-timepick .gfcb-tp-hh:hover,
+.gfcb-timepick .gfcb-tp-mm:hover{
+    border-color:#c7d2fe !important;
+    background:#fff !important;
+}
+
+.gfcb-timepick .gfcb-tp-hh:focus,
+.gfcb-timepick .gfcb-tp-mm:focus{
+    outline:none !important;
+    border-color:#6366f1 !important;
+    background:#fff !important;
+    box-shadow:0 0 0 3px rgba(99,102,241,.14) !important;
+}
