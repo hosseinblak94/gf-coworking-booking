@@ -3082,7 +3082,10 @@
                         $btn.text('در حال ذخیره…');
                         saveOfficial($btn, function(r){
                             $btn.prop('disabled', false).text('دریافت خودکار تعطیلات از time.ir');
-                            alert((res.data.count || 0).toLocaleString('fa-IR') + ' تعطیلی از time.ir دریافت و جایگزین شد.');
+                            var sourceMessage = res.data.source === 'time.ir-live'
+                                ? 'مستقیماً از تقویم زنده time.ir'
+                                : 'از آرشیو pipe2time.ir (ممکن است به‌روز نباشد)';
+                            alert((res.data.count || 0).toLocaleString('fa-IR') + ' تعطیلی ' + sourceMessage + ' دریافت و جایگزین شد.');
                         });
                     } else {
                         $btn.prop('disabled', false).text('دریافت خودکار تعطیلات از time.ir');
