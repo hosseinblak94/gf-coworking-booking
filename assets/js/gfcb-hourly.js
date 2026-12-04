@@ -39,6 +39,11 @@
         this.prevGdate = null;
         this.nextGdate = null;
 
+        // انتخاب خودکار اولیه باید نزدیک‌ترین روز فعال از امروز به بعد را پیدا کند.
+        this._initialAutoDaySelection = true;
+        this._initialAutoAdvanceCount = 0;
+        this._advanceInitialWeek = false;
+
         this.cache();
         this.bind();
         this.loadWeek();
@@ -500,6 +505,15 @@
             self.renderDiscountHint();
             self.renderGrid(d);
             self.baseQuoteCalendarLoading = false;
+
+            if (self._advanceInitialWeek && self.nextGdate){
+                self._advanceInitialWeek = false;
+                self._initialAutoAdvanceCount++;
+                self.activeDay = null;
+                self.loadWeekByGdate(self.nextGdate);
+                return;
+            }
+
             self.calc();
         }).fail(function(){
             if (requestId !== self._loadVersion) return;
@@ -522,10 +536,18 @@
             return;
         }
 
+        // تاریخ مرجع باید با منطقه زمانی وردپرس یکی باشد، نه ساعت دستگاه بازدیدکننده.
+        var serverToday = String(data.today_gdate || '');
         var today = new Date();
-        var todayStr = today.getFullYear() + '-' +
-            String(today.getMonth() + 1).padStart(2, '0') + '-' +
-            String(today.getDate()).padStart(2, '0');
+        var todayStr = /^\d{4}-\d{2}-\d{2}$/.test(serverToday)
+            ? serverToday
+            : today.getFullYear() + '-' +
+                String(today.getMonth() + 1).padStart(2, '0') + '-' +
+                String(today.getDate()).padStart(2, '0');
+
+        var isSelectableDay = function(day){
+            return !!day && !day.offday && day.active !== false;
+        };
 
         var weekNames = ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
 
@@ -584,21 +606,44 @@
 
         this.$dayStrip.html(stripHtml);
 
-        // تعیین روز فعال: اگر روز قبلی هنوز در این هفته هست همان،
-        // وگرنه اولویت با «امروز» (اگر در این بازه و غیرتعطیل باشد)،
-        // سپس اولین روز غیرتعطیل، در نهایت اولین روز.
+        // تعیین روز فعال: در بارگذاری اولیه فقط امروز یا نزدیک‌ترین روز فعالِ بعد از امروز مجاز است.
         var validDays = grid.map(function(d){ return d.gdate; });
-        if (!this.activeDay || validDays.indexOf(this.activeDay) < 0){
-            var usableDays = grid.filter(function(d){ return !d.offday; });
+        var usableDays = grid.filter(isSelectableDay);
 
-            if (this._preferredDayAfterLoad === 'first'){
+        this._advanceInitialWeek = false;
+
+        if (!this.activeDay || validDays.indexOf(this.activeDay) < 0){
+            if (this._initialAutoDaySelection){
+                var upcomingDay = usableDays.filter(function(d){
+                    return d.gdate >= todayStr;
+                })[0];
+
+                if (upcomingDay){
+                    this.activeDay = upcomingDay.gdate;
+                    this._initialAutoDaySelection = false;
+                } else if (
+                    this.nextGdate
+                    && this._initialAutoAdvanceCount < 13
+                ){
+                    // روزهای قابل انتخاب این هفته همگی در گذشته‌اند یا غیرفعال‌اند؛ هفته بعد را بررسی کن.
+                    this._advanceInitialWeek = true;
+                    return;
+                } else {
+                    var fallbackDay = usableDays[0] || grid[0];
+                    this.activeDay = fallbackDay ? fallbackDay.gdate : null;
+                    this._initialAutoDaySelection = false;
+                }
+            } else if (this._preferredDayAfterLoad === 'first'){
                 this.activeDay = usableDays.length ? usableDays[0].gdate : grid[0].gdate;
                 this._preferredDayAfterLoad = null;
             } else if (this._preferredDayAfterLoad === 'last'){
                 this.activeDay = usableDays.length ? usableDays[usableDays.length - 1].gdate : grid[grid.length - 1].gdate;
                 this._preferredDayAfterLoad = null;
             } else {
-                var todayCell = grid.filter(function(d){ return d.gdate === todayStr && !d.offday; })[0];
+                var todayCell = grid.filter(function(d){
+                    return d.gdate === todayStr && isSelectableDay(d);
+                })[0];
+
                 if (todayCell){
                     this.activeDay = todayCell.gdate;
                 } else {

@@ -1014,6 +1014,8 @@ class GFCB_Ajax {
         $rules = GFCB_Pricing::get_discount_rules( $cal );
 
         wp_send_json_success( [
+            // تاریخ امروز بر اساس timezone تنظیم‌شده در وردپرس؛ مرجع انتخاب خودکار روز در فرانت‌اند.
+            'today_gdate' => $today,
             'week' => [
                 'label'       => $week['label'],
                 'start_gdate' => $week['start_gdate'],
