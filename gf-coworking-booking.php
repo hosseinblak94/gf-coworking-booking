@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GF Coworking Booking (رزرو فضای کار اشتراکی)
  * Description: افزونه مستقل رزرو فضای کار با تقویم شمسی، مدیریت موجودی، قیمت‌گذاری، تخفیف، افزودنی، پرداخت و اطلاع‌رسانی.
- * Version: 8.56.157
+ * Version: 8.56.158
  * Author: Arash
  * Requires PHP: 8.2
  * Text Domain: gfcb
@@ -10,7 +10,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'GFCB_VERSION', '8.56.157' );
+define( 'GFCB_VERSION', '8.56.158' );
 define( 'GFCB_FILE', __FILE__ );
 define( 'GFCB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GFCB_URL', plugin_dir_url( __FILE__ ) );
@@ -406,55 +406,3 @@ function gfcb_page_needs_assets(): bool {
 
     return false;
 }
-
-/**
- * جلوگیری از ذخیره‌شدن خروجی صفحه رزرو در کش صفحه.
- *
- * این تابع فقط برای صفحاتی فراخوانی می‌شود که تقویم رزرو دارند.
- * هدر no-cache برای LiteSpeed و Cache-Control خصوصی برای لایه‌های
- * کش سازگار در مسیر پاسخ ارسال می‌شود.
- */
-function gfcb_mark_booking_page_uncacheable(): void {
-    if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-        define( 'DONOTCACHEPAGE', true );
-    }
-
-    // API رسمی LiteSpeed Cache؛ در نبود افزونه نیز بی‌خطر است.
-    do_action( 'litespeed_control_set_nocache' );
-
-    if ( ! headers_sent() ) {
-        nocache_headers();
-        header( 'X-LiteSpeed-Cache-Control: no-cache' );
-    }
-}
-
-/**
- * تشخیص زودهنگام صفحات دارای شورت‌کد رزرو.
- * برای صفحه‌سازها نیز خود callback شورت‌کد، تابع بالا را اجرا می‌کند.
- */
-function gfcb_disable_booking_page_cache(): void {
-    if ( is_admin() || wp_doing_ajax() ) {
-        return;
-    }
-
-    $post = get_post();
-
-    if (
-        ! $post instanceof WP_Post
-        || ! has_shortcode(
-            (string) $post->post_content,
-            'gfcb_booking'
-        )
-    ) {
-        return;
-    }
-
-    gfcb_mark_booking_page_uncacheable();
-}
-
-add_action(
-    'template_redirect',
-    'gfcb_disable_booking_page_cache',
-    0
-);
-
