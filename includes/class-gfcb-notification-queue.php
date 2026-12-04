@@ -1305,7 +1305,8 @@ class GFCB_Notification_Queue {
                     channel,
                     recipient,
                     status,
-                    claimed_at
+                    claimed_at,
+                    reminder_sync_pending
                  FROM {$table}
                  WHERE id IN ({$placeholders})
                  FOR UPDATE",
@@ -1326,11 +1327,16 @@ class GFCB_Notification_Queue {
         foreach ( $rows as $row ) {
             if (
                 (string) ( $row->event_type ?? '' )
-                === 'reservation_reminder'
+                    === 'reservation_reminder'
+                && (
+                    (string) ( $row->status ?? '' )
+                        !== self::STATUS_FAILED
+                    || ! empty( $row->reminder_sync_pending )
+                )
             ) {
                 return new WP_Error(
                     'notification_reminder_delete_forbidden',
-                    'رکورد یادآوری بخشی از وضعیت عملیاتی سفارش است و قابل حذف نیست؛ برای توقف پیام در صف از لغو استفاده کنید.'
+                    'فقط یادآوری ناموفق پس از تکمیل همگام‌سازی قابل حذف است؛ یادآوری در صف را از گزینه لغو متوقف کنید.'
                 );
             }
 
@@ -1388,7 +1394,8 @@ class GFCB_Notification_Queue {
                         channel,
                         recipient,
                         status,
-                        claimed_at
+                        claimed_at,
+                        reminder_sync_pending
                      FROM {$table}
                      WHERE id IN ({$placeholders})
                      FOR UPDATE",
@@ -1408,10 +1415,15 @@ class GFCB_Notification_Queue {
             foreach ( $rows as $row ) {
                 if (
                     (string) ( $row->event_type ?? '' )
-                    === 'reservation_reminder'
+                        === 'reservation_reminder'
+                    && (
+                        (string) ( $row->status ?? '' )
+                            !== self::STATUS_FAILED
+                        || ! empty( $row->reminder_sync_pending )
+                    )
                 ) {
                     throw new RuntimeException(
-                        'رکورد یادآوری بخشی از وضعیت عملیاتی سفارش است و قابل حذف نیست؛ هیچ رکوردی از این انتخاب حذف نشد.'
+                        'فقط یادآوری ناموفق پس از تکمیل همگام‌سازی قابل حذف است؛ هیچ رکورد دیگری حذف نشد.'
                     );
                 }
 
@@ -1454,6 +1466,8 @@ class GFCB_Notification_Queue {
                 [
                     self::STATUS_PROCESSING,
                     'reservation_reminder',
+                    'reservation_reminder',
+                    self::STATUS_FAILED,
                 ]
             );
 
@@ -1462,7 +1476,14 @@ class GFCB_Notification_Queue {
                     "DELETE FROM {$table}
                      WHERE id IN ({$placeholders})
                        AND status <> %s
-                       AND event_type <> %s
+                       AND (
+                           event_type <> %s
+                           OR (
+                               event_type = %s
+                               AND status = %s
+                               AND reminder_sync_pending = 0
+                           )
+                       )
                        AND claimed_at IS NULL",
                     $delete_params
                 )

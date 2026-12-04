@@ -672,7 +672,7 @@ class GFCB_Admin_Logs {
                 )
             )
             . '</b>';
-        echo '<br><small>رکوردهای یادآوری برای حفظ وضعیت سفارش نگهداری می‌شوند و قابل حذف نیستند.</small>';
+        echo '<br><small>یادآوری‌های ناموفق پس از تکمیل همگام‌سازی قابل حذف‌اند؛ یادآوری‌های در صف را می‌توانید لغو کنید و سوابق موفق یا در حال پردازش حذف نمی‌شوند.</small>';
         echo '</div>';
 
         echo '<form method="post" action="'
@@ -955,7 +955,17 @@ class GFCB_Admin_Logs {
         $is_reminder = (string) ( $row->event_type ?? '' )
             === 'reservation_reminder';
 
-        $can_delete = ! $is_reminder
+        $reminder_sync_pending = ! empty(
+            $row->reminder_sync_pending
+        );
+
+        $can_delete = (
+            ! $is_reminder
+            || (
+                $status === GFCB_Notification_Queue::STATUS_FAILED
+                && ! $reminder_sync_pending
+            )
+        )
             && $status !== GFCB_Notification_Queue::STATUS_PROCESSING
             && empty( $row->claimed_at );
 
@@ -1313,7 +1323,19 @@ class GFCB_Admin_Logs {
                 echo '<span class="screen-reader-text">فقط حذف در دسترس است.</span>';
             }
         } elseif ( $is_reminder ) {
-            echo '<span class="gfcb-notification-log-badge is-neutral" title="این رکورد برای محاسبه وضعیت و بازیابی چرخه یادآوری نگهداری می‌شود.">سابقه یادآوری؛ غیرقابل حذف</span>';
+            $reminder_delete_title = $reminder_sync_pending
+                ? 'وضعیت این یادآوری هنوز در حال همگام‌سازی است.'
+                : 'فقط یادآوری ناموفق پس از تکمیل همگام‌سازی قابل حذف است.';
+
+            $reminder_delete_label = $reminder_sync_pending
+                ? 'همگام‌سازی یادآوری؛ فعلاً غیرقابل حذف'
+                : 'سابقه یادآوری؛ حذف فقط در وضعیت ناموفق';
+
+            echo '<span class="gfcb-notification-log-badge is-neutral" title="'
+                . esc_attr( $reminder_delete_title )
+                . '">'
+                . esc_html( $reminder_delete_label )
+                . '</span>';
         } elseif ( ! $has_primary_action ) {
             echo '<span class="screen-reader-text">حذف هنگام پردازش در دسترس نیست.</span>';
         }
