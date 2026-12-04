@@ -324,39 +324,89 @@ class GFCB_Admin {
     }
     
     public static function apply_official_holidays_to_calendar( int $calendar_id, string $type = 'daily' ): int {
-        if ( $calendar_id <= 0 ) { return 0; }
-        GFCB_DB::save_extra_settings( $calendar_id, [ 'official_holidays_enabled' => 1 ] );
-        if ( ! in_array( $type, [ 'daily', 'hourly' ], true ) ) { return 0; }
-        $holidays = self::official_holidays_gmap();
-        if ( $holidays === [] ) {
-            GFCB_DB::save_extra_settings( $calendar_id, [ 'official_holiday_dates' => [] ] );
+        if ( $calendar_id <= 0 ) {
             return 0;
         }
+
+        /*
+         * انتخاب «با تعطیلی‌های رسمی» باید روی خود تقویم ثبت شود؛
+         * در غیر این صورت پس از تغییر فهرست رسمی نمی‌توان تقویم‌های وابسته را پیدا کرد.
+         */
+        GFCB_DB::save_extra_settings(
+            $calendar_id,
+            [
+                'official_holidays_enabled' => 1,
+            ]
+        );
+
+        // تقویم‌های هفتگی/ماهانه نباید به‌خاطر یک روز، کل دوره را غیرفعال کنند.
+        if ( ! in_array( $type, [ 'daily', 'hourly' ], true ) ) {
+            return 0;
+        }
+
+        $holidays = self::official_holidays_gmap();
+
+        if ( $holidays === [] ) {
+            return 0;
+        }
+
         global $wpdb;
+
         $days_table = GFCB_DB::days_table();
         $day_rows = GFCB_DB::get_days( $calendar_id );
         $applied = 0;
+
         foreach ( $holidays as $gdate => $title ) {
             $row = $day_rows[ $gdate ] ?? null;
+
             if ( ! $row ) {
-                $created = GFCB_DB::upsert_day( $calendar_id, $gdate, [ 'is_active' => 0, 'note' => $title ] );
-                if ( $created ) { $applied++; }
+                $created = GFCB_DB::upsert_day(
+                    $calendar_id,
+                    $gdate,
+                    [
+                        'is_active' => 0,
+                        'note'      => $title,
+                    ]
+                );
+
+                if ( $created ) {
+                    $applied++;
+                }
+
                 continue;
             }
-            // تعطیلی‌های دستی و توضیحات اختصاصی مدیر را بازنویسی نکن.
-            if ( (int) $row->is_active !== 1 || trim( (string) ( $row->note ?? '' ) ) !== '' ) { continue; }
+
+            /*
+             * تعطیلی‌های دستی و توضیحات اختصاصی مدیر را بازنویسی نکن.
+             * فقط روز فعال و بدون یادداشت را به‌عنوان تعطیلی رسمی علامت بزن.
+             */
+            if (
+                (int) $row->is_active !== 1
+                || trim( (string) ( $row->note ?? '' ) ) !== ''
+            ) {
+                continue;
+            }
+
             $updated = $wpdb->update(
                 $days_table,
-                [ 'is_active' => 0, 'note' => $title ],
-                [ 'id' => (int) $row->id ],
+                [
+                    'is_active' => 0,
+                    'note'      => $title,
+                ],
+                [
+                    'id' => (int) $row->id,
+                ],
                 [ '%d', '%s' ],
                 [ '%d' ]
             );
-            if ( false !== $updated && $updated > 0 ) { $applied++; }
+
+            if ( false !== $updated && $updated > 0 ) {
+                $applied++;
+            }
         }
-        // مالکیت تاریخ‌های رسمی برای همگام‌سازی‌های بعدی ثبت می‌شود.
-        GFCB_DB::save_extra_settings( $calendar_id, [ 'official_holiday_dates' => $holidays ] );
+
         GFCB_DB::flush_days_cache( $calendar_id );
+
         return $applied;
     }
 
@@ -446,63 +496,106 @@ class GFCB_Admin {
             : [];
     }
 
+    /**
+     * همگام‌سازی فهرست رسمی جدید با تمام تقویم‌هایی که از منبع رسمی استفاده می‌کنند.
+     *
+     * تقویم‌های قدیمی فاقد نشانگر، فقط وقتی پذیرفته می‌شوند که دست‌کم سه
+     * روز غیرفعال با عنوان دقیق تعطیلات رسمی قبلی داشته باشند.
+     *
+     * @return array{calendars_updated:int,days_updated:int,legacy_adopted:int,failed_calendars:array}
+     */
     public static function sync_official_holidays_to_calendars(
         array $previous_all,
         array $new_all
     ): array {
         global $wpdb;
+
         $previous_map = self::official_holidays_gmap_from( $previous_all );
         $new_map = self::official_holidays_gmap_from( $new_all );
-        $stats = [ 'calendars_updated' => 0, 'days_updated' => 0, 'legacy_adopted' => 0, 'failed_calendars' => [] ];
-        if ( $new_map === [] && $previous_map === [] ) { return $stats; }
+
+        $stats = [
+            'calendars_updated' => 0,
+            'days_updated'      => 0,
+            'legacy_adopted'    => 0,
+            'failed_calendars'  => [],
+        ];
+
+        if ( $new_map === [] && $previous_map === [] ) {
+            return $stats;
+        }
+
         $days_table = GFCB_DB::days_table();
         $calendars = GFCB_DB::get_calendars();
-        if ( ! is_array( $calendars ) ) { return $stats; }
+
+        if ( ! is_array( $calendars ) ) {
+            return $stats;
+        }
 
         foreach ( $calendars as $calendar ) {
             $calendar_id = (int) ( $calendar->id ?? 0 );
             $type = (string) ( $calendar->type ?? 'daily' );
-            if ( $calendar_id <= 0 || ! in_array( $type, [ 'daily', 'hourly' ], true ) ) { continue; }
+
+            if ( $calendar_id <= 0 || ! in_array( $type, [ 'daily', 'hourly' ], true ) ) {
+                continue;
+            }
+
             $extra = GFCB_DB::get_extra_settings( $calendar_id );
             $enabled = (int) ( $extra['official_holidays_enabled'] ?? 0 ) === 1;
             $day_rows = GFCB_DB::get_days( $calendar_id );
 
-            // تقویم قدیمی فقط با چند تطبیق دقیق از snapshot قبلی پذیرفته می‌شود.
+            /*
+             * مهاجرت تقویم‌های قدیمی فاقد نشانگر رسمی؛ برای جلوگیری از تشخیص
+             * اشتباه تقویم خام، حداقل سه تطبیق دقیق تاریخ و عنوان لازم است.
+             */
             if ( ! $enabled ) {
                 $legacy_matches = 0;
+
                 foreach ( $previous_map as $gdate => $old_title ) {
                     $row = $day_rows[ $gdate ] ?? null;
-                    if ( $row && (int) $row->is_active === 0 && trim( (string) ( $row->note ?? '' ) ) === trim( $old_title ) ) {
+
+                    if (
+                        $row
+                        && (int) $row->is_active === 0
+                        && (string) ( $row->note ?? '' ) === $old_title
+                    ) {
                         $legacy_matches++;
                     }
                 }
-                if ( $legacy_matches < 3 ) { continue; }
-                if ( ! GFCB_DB::save_extra_settings( $calendar_id, [ 'official_holidays_enabled' => 1 ] ) ) {
+
+                if ( $legacy_matches < 3 ) {
+                    continue;
+                }
+
+                if ( ! GFCB_DB::save_extra_settings(
+                    $calendar_id,
+                    [ 'official_holidays_enabled' => 1 ]
+                ) ) {
                     $stats['failed_calendars'][] = $calendar_id;
                     continue;
                 }
+
                 $stats['legacy_adopted']++;
             }
 
-            // سابقه‌ی داخل تقویم مرجع اصلی است؛ snapshot قبلی fallback نسخه‌های قدیمی است.
-            $tracked_map = $extra['official_holiday_dates'] ?? null;
-            if ( ! is_array( $tracked_map ) ) { $tracked_map = $previous_map; }
-            $normalized = [];
-            foreach ( $tracked_map as $gdate => $title ) {
-                $gdate = (string) $gdate;
-                if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $gdate ) && is_string( $title ) && trim( $title ) !== '' ) {
-                    $normalized[$gdate] = sanitize_text_field( $title );
-                }
-            }
-            $tracked_map = $normalized;
             $calendar_changed = false;
             $calendar_failed = false;
 
-            // روزهایی که دیگر در فهرست رسمی نیستند، فقط در صورت تطبیق با سابقه باز می‌شوند.
-            foreach ( $tracked_map as $gdate => $old_title ) {
-                if ( array_key_exists( $gdate, $new_map ) ) { continue; }
-                $row = $day_rows[$gdate] ?? null;
-                if ( ! $row || (int) $row->is_active !== 0 || trim( (string) ( $row->note ?? '' ) ) !== trim( $old_title ) ) { continue; }
+            // حذف اثر تعطیلی‌هایی که دیگر در فهرست رسمی نیستند.
+            foreach ( $previous_map as $gdate => $old_title ) {
+                if ( array_key_exists( $gdate, $new_map ) ) {
+                    continue;
+                }
+
+                $row = $day_rows[ $gdate ] ?? null;
+
+                if (
+                    ! $row
+                    || (int) $row->is_active !== 0
+                    || (string) ( $row->note ?? '' ) !== $old_title
+                ) {
+                    continue;
+                }
+
                 $updated = $wpdb->update(
                     $days_table,
                     [ 'is_active' => 1, 'note' => null ],
@@ -510,24 +603,69 @@ class GFCB_Admin {
                     [ '%d', '%s' ],
                     [ '%d' ]
                 );
-                if ( false === $updated ) { $calendar_failed = true; }
-                elseif ( $updated > 0 ) { $stats['days_updated']++; $calendar_changed = true; }
+
+                if ( false === $updated ) {
+                    $calendar_failed = true;
+                } elseif ( $updated > 0 ) {
+                    $stats['days_updated']++;
+                    $calendar_changed = true;
+                }
             }
 
-            // اعمال تعطیلات جدید، بدون تغییر تعطیلی‌های دستی.
+            /*
+             * تطبیق کامل فهرست فعلی در هر اجرا؛ بنابراین اگر اجرای قبلی
+             * ناقص بوده یا روزی جا افتاده باشد، اجرای بعدی آن را اصلاح می‌کند.
+             */
             foreach ( $new_map as $gdate => $new_title ) {
-                $row = $day_rows[$gdate] ?? null;
+                $row = $day_rows[ $gdate ] ?? null;
+
                 if ( ! $row ) {
-                    $created = GFCB_DB::upsert_day( $calendar_id, $gdate, [ 'is_active' => 0, 'note' => $new_title ] );
-                    if ( ! $created ) { $calendar_failed = true; }
-                    else { $stats['days_updated']++; $calendar_changed = true; }
+                    $created = GFCB_DB::upsert_day(
+                        $calendar_id,
+                        $gdate,
+                        [ 'is_active' => 0, 'note' => $new_title ]
+                    );
+
+                    if ( ! $created ) {
+                        $calendar_failed = true;
+                    } else {
+                        $stats['days_updated']++;
+                        $calendar_changed = true;
+                    }
                     continue;
                 }
+
                 $row_note = trim( (string) ( $row->note ?? '' ) );
-                $old_title = $tracked_map[$gdate] ?? ( $previous_map[$gdate] ?? null );
-                $managed = (int) $row->is_active === 0 && is_string( $old_title ) && $row_note === trim( $old_title );
-                if ( ! $managed && ( (int) $row->is_active !== 1 || $row_note !== '' ) ) { continue; }
-                if ( (int) $row->is_active === 0 && $row_note === trim( $new_title ) ) { continue; }
+                $old_title_for_date = $previous_map[ $gdate ] ?? null;
+                $is_managed_official = (
+                    (int) $row->is_active === 0
+                    && (
+                        $row_note === $new_title
+                        || (
+                            is_string( $old_title_for_date )
+                            && $row_note === $old_title_for_date
+                        )
+                    )
+                );
+
+                // فقط روز فعالِ بدون یادداشت یا تعطیلی رسمیِ قبلی قابل تغییر است.
+                if (
+                    ! $is_managed_official
+                    && (
+                        (int) $row->is_active !== 1
+                        || $row_note !== ''
+                    )
+                ) {
+                    continue;
+                }
+
+                if (
+                    (int) $row->is_active === 0
+                    && $row_note === $new_title
+                ) {
+                    continue;
+                }
+
                 $updated = $wpdb->update(
                     $days_table,
                     [ 'is_active' => 0, 'note' => $new_title ],
@@ -535,22 +673,25 @@ class GFCB_Admin {
                     [ '%d', '%s' ],
                     [ '%d' ]
                 );
-                if ( false === $updated ) { $calendar_failed = true; }
-                elseif ( $updated > 0 ) { $stats['days_updated']++; $calendar_changed = true; }
-            }
 
-            // سابقه‌ی فهرست جدید حتی در صورت عدم تغییر روزها ذخیره می‌شود.
-            if ( ! GFCB_DB::save_extra_settings( $calendar_id, [
-                'official_holidays_enabled' => 1,
-                'official_holiday_dates' => $new_map,
-            ] ) ) { $calendar_failed = true; }
+                if ( false === $updated ) {
+                    $calendar_failed = true;
+                } elseif ( $updated > 0 ) {
+                    $stats['days_updated']++;
+                    $calendar_changed = true;
+                }
+            }
 
             if ( $calendar_changed ) {
                 GFCB_DB::flush_days_cache( $calendar_id );
                 $stats['calendars_updated']++;
             }
-            if ( $calendar_failed ) { $stats['failed_calendars'][] = $calendar_id; }
+
+            if ( $calendar_failed ) {
+                $stats['failed_calendars'][] = $calendar_id;
+            }
         }
+
         return $stats;
     }
 
