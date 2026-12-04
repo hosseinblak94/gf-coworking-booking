@@ -67,6 +67,10 @@ class GFCB_Shortcode {
     }
 
     public static function render( $atts ): string {
+        if ( function_exists( 'gfcb_mark_booking_page_uncacheable' ) ) {
+            gfcb_mark_booking_page_uncacheable();
+        }
+
         $atts = shortcode_atts( [ 'id' => 0 ], $atts, 'gfcb_booking' );
         $calendar_id = absint( $atts['id'] );
 
